@@ -213,3 +213,57 @@ def burn_chart_svg(rows: list[dict], pricing: Pricing, title: str = "Budget burn
 
 def _esc(text: str) -> str:
     return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def cumulative_chart_svg(rows: list[dict], values: list[float], *, title: str, y_label: str, x_label: str,
+                         color_of, legend: list[tuple[str, str]], limit: float | None = None,
+                         limit_label: str = "", fmt=lambda v: f"{v:,.0f}") -> str:
+    """Cumulative line over ledger events; one marker per event colored by color_of(row)."""
+    width, height, left, right, top, bottom = 760, 380, 90, 24, 56, 56
+    series, running = [], 0.0
+    for v in values:
+        running += v
+        series.append(running)
+    y_max = max([*series, limit or 0, 1e-9])
+    plot_w, plot_h = width - left - right, height - top - bottom
+
+    def x(i: int) -> float:
+        return left + (plot_w * (i + 1) / max(len(series), 1))
+
+    def y(v: float) -> float:
+        return top + plot_h - plot_h * v / y_max
+
+    parts = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
+        f'viewBox="0 0 {width} {height}" font-family="sans-serif" font-size="12">',
+        f'<rect width="{width}" height="{height}" fill="#ffffff"/>',
+        f'<text x="{left}" y="24" font-size="15" font-weight="bold">{_esc(title)}</text>',
+        f'<line x1="{left}" y1="{top + plot_h}" x2="{left + plot_w}" y2="{top + plot_h}" stroke="#444"/>',
+        f'<line x1="{left}" y1="{top}" x2="{left}" y2="{top + plot_h}" stroke="#444"/>',
+        f'<text x="{left + plot_w / 2}" y="{height - 16}" text-anchor="middle">{_esc(x_label)}</text>',
+        f'<text transform="translate(18 {top + plot_h / 2}) rotate(-90)" text-anchor="middle">{_esc(y_label)}</text>',
+    ]
+    for frac in (0, 0.5, 1):
+        v = y_max * frac
+        parts.append(f'<text x="{left - 6}" y="{y(v) + 4}" text-anchor="end">{_esc(fmt(v))}</text>')
+    if limit:
+        parts.append(f'<line x1="{left}" y1="{y(limit)}" x2="{left + plot_w}" y2="{y(limit)}" '
+                     f'stroke="#c0392b" stroke-dasharray="6 4"/>')
+        parts.append(f'<text x="{left + plot_w - 4}" y="{y(limit) - 6}" text-anchor="end" fill="#c0392b">'
+                     f'{_esc(limit_label)}</text>')
+    if series:
+        points = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in enumerate(series))
+        parts.append(f'<polyline points="{left},{y(0):.1f} {points}" fill="none" stroke="#555" stroke-width="2"/>')
+        for i, (v, row) in enumerate(zip(series, rows)):
+            parts.append(f'<circle cx="{x(i):.1f}" cy="{y(v):.1f}" r="3" fill="{color_of(row)}"/>')
+        parts.append(f'<text x="{x(len(series) - 1):.1f}" y="{y(series[-1]) - 8:.1f}" text-anchor="end">'
+                     f'total {_esc(fmt(series[-1]))}</text>')
+    else:
+        parts.append(f'<text x="{left + plot_w / 2}" y="{top + plot_h / 2}" text-anchor="middle">No measured usage yet</text>')
+    lx = left
+    for label, color in legend:
+        parts.append(f'<circle cx="{lx + 8}" cy="{top - 14}" r="4" fill="{color}"/>'
+                     f'<text x="{lx + 16}" y="{top - 10}">{_esc(label)}</text>')
+        lx += 24 + 7 * len(label)
+    parts.append("</svg>")
+    return "\n".join(parts) + "\n"

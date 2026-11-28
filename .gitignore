@@ -6,7 +6,18 @@ data/raw/
 /attempts/*
 !/attempts/records.jsonl
 !/attempts/provenance.json
-results/
+# Run folders, caches and sealed test scores stay local. Shareable summaries are tracked:
+# the cost ledger, the tracker run table, the pilot, grid and final cost reports.
+/results/*
+!/results/cost.csv
+!/results/runs.csv
+!/results/pilot/
+/results/pilot/*
+!/results/pilot/report/
+!/results/grid/
+/results/grid/*
+!/results/grid/report/
+!/results/cost_report/
 /pools/*
 !/pools/grid/
 /pools/grid/*

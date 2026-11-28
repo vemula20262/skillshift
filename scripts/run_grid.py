@@ -4,9 +4,9 @@ A repeat fraction in the spec ("0", "1/2") turns on the full pool check for exac
 pools; null only checks the schema (for C2 and C3).
 
 Examples:
-  python3 scripts/run_grid.py --pool-dir pools/final --check
-  python3 scripts/run_grid.py --pool-dir pools/final --call-limit 3000
-  python3 scripts/run_grid.py --pool-dir pools/final --export
+  python3 scripts/run_grid.py --pool-dir pools/grid --check
+  python3 scripts/run_grid.py --pool-dir pools/grid --call-limit 3000
+  python3 scripts/run_grid.py --pool-dir pools/grid --export
 """
 from __future__ import annotations
 
@@ -38,6 +38,9 @@ def main(argv: list[str] | None = None) -> int:
                         help="total API call allowance (all rows in cost.csv); a run starts only if its estimate fits")
     parser.add_argument("--retry-partial", action="store_true", help="move partial runs aside and rerun them")
     parser.add_argument("--check", action="store_true", help="verify pools, selectors and run states only; no model calls")
+    parser.add_argument("--runs-csv", type=Path, default=None,
+                        help="tracker deliverable, one row per completed run (default: runs.csv next to --out, "
+                             "i.e. results/runs.csv)")
     parser.add_argument("--export", action="store_true",
                         help="write report tables; sealed test scores are included only when every run is complete and valid")
     args = parser.parse_args(argv)
@@ -69,7 +72,7 @@ def main(argv: list[str] | None = None) -> int:
         if run_problems:
             print("completed runs are invalid or inconsistent; nothing exported")
             return 1
-        return export(spec, pools, args.out, load_tasks(cfg))
+        return export(spec, pools, args.out, load_tasks(cfg), args.runs_csv or args.out.parent / "runs.csv")
     if args.check or problems or run_problems:
         return 0 if args.check and not problems and not run_problems else 1
     if args.call_limit is None:
@@ -111,10 +114,14 @@ def main(argv: list[str] | None = None) -> int:
     return 0 if not missing else 2
 
 
-def export(spec: dict, pools: dict, out: Path, tasks: list[dict]) -> int:
+def export(spec: dict, pools: dict, out: Path, tasks: list[dict], runs_csv: Path) -> int:
     rows, missing = grid.results(spec, pools, out)
     report = out / "report"
     grid.write_csv(report / "grid_runs.csv", rows, grid.RUN_COLUMNS)
+    tracker, status = grid.tracker_rows(spec, pools, out)
+    grid.write_csv(runs_csv, tracker, grid.TRACKER_COLUMNS)
+    (report / "grid_status.json").write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
+    print(f"wrote {runs_csv} ({status['grid_status']})")
     columns = ("run_id", "seed", "pool", "selector", "task_id", "source_family", "parent_solved", "child_solved")
     grid.write_csv(report / "val_per_task.csv", grid.per_task_rows(out, rows, tasks, "val"), columns)
     if missing:
