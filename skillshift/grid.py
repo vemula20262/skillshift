@@ -163,6 +163,14 @@ def estimate_calls(cfg: dict, pool_path: Path, n_val: int, n_test: int, parent_v
     return calls
 
 
+LEDGER_PREFIX = "update:grid:"
+
+
+def is_grid_event(row: dict) -> bool:
+    """True for cost.csv rows written by the grid runner."""
+    return str(row.get("event_id", "")).startswith(LEDGER_PREFIX)
+
+
 def run_one(cfg: dict, *, seed: int, pool: str, selector: str, pool_path: Path, attempts_root: Path,
             out_root: Path, ledger: Ledger, val_ids: list[str], retry_partial: bool = False,
             run_update=None, log=print) -> dict:
@@ -184,7 +192,10 @@ def run_one(cfg: dict, *, seed: int, pool: str, selector: str, pool_path: Path, 
         shutil.move(str(out_root / "runs" / run_id), str(dest))
         log(f"[grid] {run_id}: moved partial run to {dest}")
 
-    attempt = 1 + sum(1 for r in ledger.rows() if r["event_id"].startswith(f"update:{run_id}:"))
+    # Grid run IDs reuse the pilot's names (C0__unfiltered__seed0), so grid events carry their own
+    # prefix and label; otherwise grid usage could not be told apart from pilot usage in cost.csv.
+    prefix = f"{LEDGER_PREFIX}{run_id}:"
+    attempt = 1 + sum(1 for r in ledger.rows() if r["event_id"].startswith(prefix))
     reset_usage()
     status, note, run_log = "failed", "", None
     try:
@@ -197,7 +208,7 @@ def run_one(cfg: dict, *, seed: int, pool: str, selector: str, pool_path: Path, 
         if isinstance(exc, KeyboardInterrupt):
             raise
     finally:
-        ledger.record(f"update:{run_id}:{attempt}", phase="update", label=run_id, status=status,
+        ledger.record(f"{prefix}{attempt}", phase="update", label=f"grid:{run_id}", status=status,
                       summary=usage_snapshot(), feedback_tokens_estimate=(run_log or {}).get("feedback_tokens"),
                       note=note)
     if run_log is None:
@@ -263,6 +274,22 @@ def validity_problems(cfg: dict, spec: dict, pools: dict[str, Path], out_root: P
             problems += run_problems
     rows, _ = results(spec, pools, out_root)
     return problems + consistency_problems(rows, out_root)
+
+
+TRACKER_COLUMNS = (*RUN_COLUMNS, "grid_status")
+
+
+def tracker_rows(spec: dict, pools: dict[str, Path], out_root: Path) -> tuple[list[dict], dict]:
+    """Rows for results/runs.csv (task #23): one per completed run, labeled with how complete the grid is."""
+    rows, missing = results(spec, pools, out_root)
+    expected = len(combinations(spec))
+    ids = [r["run_id"] for r in rows]
+    if len(ids) != len(set(ids)):
+        raise ValueError("duplicate run IDs in the grid results")
+    label = (f"complete: {len(rows)} of {expected} runs" if not missing
+             else f"partial: {len(rows)} of {expected} runs")
+    status = {"expected": expected, "completed": len(rows), "missing": missing, "grid_status": label}
+    return [dict(r, grid_status=label) for r in rows], status
 
 
 def write_csv(path: Path, rows: list[dict], columns) -> None:

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" font-family="sans-serif" font-size="12">
+<rect width="760" height="380" fill="#ffffff"/>
+<text x="90" y="24" font-size="15" font-weight="bold">SkillShift cumulative API tokens (pricing not set)</text>
+<line x1="90" y1="324" x2="736" y2="324" stroke="#444"/>
+<line x1="90" y1="56" x2="90" y2="324" stroke="#444"/>
+<text x="413.0" y="364" text-anchor="middle">Ledger events in order (collection batches, update runs, including failed and retried)</text>
+<text transform="translate(18 190.0) rotate(-90)" text-anchor="middle">Total tokens</text>
+<text x="84" y="328.0" text-anchor="end">0</text>
+<text x="84" y="194.0" text-anchor="end">415,571</text>
+<text x="84" y="60.0" text-anchor="end">831,142</text>
+<polyline points="90,324.0 106.2,323.0 122.3,322.0 138.4,321.1 154.6,320.4 170.8,319.6 186.9,317.8 203.1,316.7 219.2,316.0 235.3,314.5 251.5,313.2 267.6,312.3 283.8,311.7 299.9,310.7 316.1,309.8 332.2,308.7 348.4,308.2 364.6,308.2 380.7,307.1 396.9,305.5 413.0,303.5 429.1,302.6 445.3,301.3 461.4,300.3 477.6,299.7 493.8,298.4 509.9,297.3 526.0,296.5 542.2,295.3 558.4,293.9 574.5,293.1 590.6,292.4 606.8,291.8 623.0,291.8 639.1,291.8 655.2,241.2 671.4,203.4 687.5,166.3 703.7,132.2 719.9,92.5 736.0,56.0" fill="none" stroke="#555" stroke-width="2"/>
+<circle cx="106.2" cy="323.0" r="3" fill="#27ae60"/>
+<circle cx="122.3" cy="322.0" r="3" fill="#27ae60"/>
+<circle cx="138.4" cy="321.1" r="3" fill="#27ae60"/>
+<circle cx="154.6" cy="320.4" r="3" fill="#27ae60"/>
+<circle cx="170.8" cy="319.6" r="3" fill="#27ae60"/>
+<circle cx="186.9" cy="317.8" r="3" fill="#27ae60"/>
+<circle cx="203.1" cy="316.7" r="3" fill="#27ae60"/>
+<circle cx="219.2" cy="316.0" r="3" fill="#27ae60"/>
+<circle cx="235.3" cy="314.5" r="3" fill="#27ae60"/>
+<circle cx="251.5" cy="313.2" r="3" fill="#27ae60"/>
+<circle cx="267.6" cy="312.3" r="3" fill="#27ae60"/>
+<circle cx="283.8" cy="311.7" r="3" fill="#27ae60"/>
+<circle cx="299.9" cy="310.7" r="3" fill="#27ae60"/>
+<circle cx="316.1" cy="309.8" r="3" fill="#27ae60"/>
+<circle cx="332.2" cy="308.7" r="3" fill="#27ae60"/>
+<circle cx="348.4" cy="308.2" r="3" fill="#27ae60"/>
+<circle cx="364.6" cy="308.2" r="3" fill="#27ae60"/>
+<circle cx="380.7" cy="307.1" r="3" fill="#27ae60"/>
+<circle cx="396.9" cy="305.5" r="3" fill="#27ae60"/>
+<circle cx="413.0" cy="303.5" r="3" fill="#27ae60"/>
+<circle cx="429.1" cy="302.6" r="3" fill="#27ae60"/>
+<circle cx="445.3" cy="301.3" r="3" fill="#27ae60"/>
+<circle cx="461.4" cy="300.3" r="3" fill="#27ae60"/>
+<circle cx="477.6" cy="299.7" r="3" fill="#27ae60"/>
+<circle cx="493.8" cy="298.4" r="3" fill="#27ae60"/>
+<circle cx="509.9" cy="297.3" r="3" fill="#27ae60"/>
+<circle cx="526.0" cy="296.5" r="3" fill="#27ae60"/>
+<circle cx="542.2" cy="295.3" r="3" fill="#27ae60"/>
+<circle cx="558.4" cy="293.9" r="3" fill="#27ae60"/>
+<circle cx="574.5" cy="293.1" r="3" fill="#27ae60"/>
+<circle cx="590.6" cy="292.4" r="3" fill="#27ae60"/>
+<circle cx="606.8" cy="291.8" r="3" fill="#27ae60"/>
+<circle cx="623.0" cy="291.8" r="3" fill="#2c6fbb"/>
+<circle cx="639.1" cy="291.8" r="3" fill="#2c6fbb"/>
+<circle cx="655.2" cy="241.2" r="3" fill="#2c6fbb"/>
+<circle cx="671.4" cy="203.4" r="3" fill="#2c6fbb"/>
+<circle cx="687.5" cy="166.3" r="3" fill="#2c6fbb"/>
+<circle cx="703.7" cy="132.2" r="3" fill="#2c6fbb"/>
+<circle cx="719.9" cy="92.5" r="3" fill="#2c6fbb"/>
+<circle cx="736.0" cy="56.0" r="3" fill="#2c6fbb"/>
+<text x="736.0" y="48.0" text-anchor="end">total 831,142</text>
+<circle cx="98" cy="42" r="4" fill="#27ae60"/><text x="106" y="46">attempt collection</text>
+<circle cx="248" cy="42" r="4" fill="#2c6fbb"/><text x="256" y="46">pilot updates</text>
+<circle cx="363" cy="42" r="4" fill="#e67e22"/><text x="371" y="46">grid updates</text>
+</svg>

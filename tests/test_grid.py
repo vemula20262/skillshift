@@ -276,6 +276,42 @@ class GridTests(unittest.TestCase):
         self.assertEqual(len(test_rows), 8 * 2)
         self.assertEqual({r["task_id"] for r in test_rows}, {"t1", "t2"})
 
+    def test_grid_ledger_rows_are_separate_from_pilot_rows(self):
+        # A pilot row for the same run ID must not count as an earlier grid attempt.
+        self.ledger.record("update:C0__unfiltered__seed0:1", phase="update", label="C0__unfiltered__seed0",
+                           status="completed", summary={})
+        fake = FakeRunUpdate(fail_on={"C0__unfiltered__seed0"})
+        self.run_all(fake)
+        shutil.rmtree(self.out / "runs" / "C0__unfiltered__seed0")
+        self.run_all(FakeRunUpdate())
+        grid_rows = [r for r in self.ledger.rows() if grid.is_grid_event(r)]
+        self.assertEqual(len(grid_rows), 9)
+        self.assertEqual([r["event_id"] for r in grid_rows if r["label"] == "grid:C0__unfiltered__seed0"],
+                         ["update:grid:C0__unfiltered__seed0:1", "update:grid:C0__unfiltered__seed0:2"])
+        self.assertEqual(len(self.ledger.rows()), 10)
+        self.assertEqual(len({r["event_id"] for r in self.ledger.rows()}), 10)
+
+    def test_runs_csv_labels_partial_and_complete_grids(self):
+        runs_csv = self.out.parent / "runs.csv"
+        self.run_all(FakeRunUpdate(fail_on={"C1_50__source_balanced__seed1"}))
+        self.assertEqual(self.cli("--export"), 2)
+        with open(runs_csv, newline="") as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), 7)
+        self.assertEqual({r["grid_status"] for r in rows}, {"partial: 7 of 8 runs"})
+        self.assertEqual(len({(r["pool"], r["selector"], r["seed"]) for r in rows}), 7)
+        status = json.loads((self.out / "report" / "grid_status.json").read_text())
+        self.assertEqual(status["missing"], ["C1_50__source_balanced__seed1"])
+
+        shutil.rmtree(self.out / "runs" / "C1_50__source_balanced__seed1")
+        self.run_all(FakeRunUpdate())
+        self.assertEqual(self.cli("--export"), 0)
+        with open(runs_csv, newline="") as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(len(rows), 8)
+        self.assertEqual({r["grid_status"] for r in rows}, {"complete: 8 of 8 runs"})
+        self.assertEqual({r["run_id"] for r in rows}, {f"{p}__{s}__seed{d}" for d, p, s in grid.combinations(SPEC)})
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT))
 
 from skillshift import pilot  # noqa: E402
 from skillshift.config import DEFAULT_CONFIG, load_config  # noqa: E402
+from skillshift.grid import is_grid_event  # noqa: E402
 from skillshift.usage import Ledger, Pricing, burn_chart_svg, summarize  # noqa: E402
 
 
@@ -55,7 +56,9 @@ def main(argv: list[str] | None = None) -> int:
         + "\n".join(notes) + "\n", encoding="utf-8")
 
     pricing = Pricing(args.price_input, args.price_output, args.cap_usd)
-    ledger_rows = Ledger(args.cost_csv).rows()
+    # The pilot report covers pilot-era usage only. Grid rows (scripts/run_grid.py) are reported by
+    # scripts/cost_report.py, so regenerating this report later still reproduces the pilot numbers.
+    ledger_rows = [r for r in Ledger(args.cost_csv).rows() if not is_grid_event(r)]
     summary = summarize(ledger_rows, pricing)
     summary["notes"] = [
         "Provider usage counts only calls that returned a response; requests that failed after all retries "
