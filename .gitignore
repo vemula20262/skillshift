@@ -17,6 +17,9 @@ data/raw/
 !/results/grid/
 /results/grid/*
 !/results/grid/report/
+!/results/grid_embedded_wrong_values/
+/results/grid_embedded_wrong_values/*
+!/results/grid_embedded_wrong_values/report/
 !/results/cost_report/
 /pools/*
 !/pools/grid/

@@ -69,6 +69,21 @@ class CostReportTests(unittest.TestCase):
         self.assertIn("pricing not set", (self.report / "budget_burn.svg").read_text())
         self.assertIn("allowance 100", (self.report / "calls_burn.svg").read_text())
 
+    def test_report_is_interim_until_the_grid_export_is_complete(self):
+        self.assertEqual(self.run_report("--call-limit", "100"), 0)
+        summary = json.loads((self.report / "cost_summary.json").read_text())
+        self.assertFalse(summary["final"])
+        self.assertEqual(summary["call_allowance_remaining"], 23)
+        self.assertEqual(summary["pilot_total"]["api_calls"], 32)
+        self.assertEqual(summary["grid_incremental"]["api_calls"], 45)
+        self.assertIn("interim, not final", (self.report / "cost_summary.md").read_text())
+        (self.grid_out / "report").mkdir()
+        (self.grid_out / "report" / "grid_status.json").write_text(
+            json.dumps({"grid_status": "complete: 45 of 45 runs"}))
+        self.assertEqual(self.run_report(), 0)
+        self.assertTrue(json.loads((self.report / "cost_summary.json").read_text())["final"])
+        self.assertTrue((self.report / "cost_summary.md").read_text().startswith("# Final cost summary"))
+
     def test_usd_only_with_pricing(self):
         self.assertEqual(self.run_report("--price-input", "1", "--price-output", "10"), 0)
         summary = json.loads((self.report / "cost_summary.json").read_text())

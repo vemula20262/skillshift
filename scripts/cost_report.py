@@ -78,12 +78,20 @@ def markdown(summary: dict) -> str:
     def money(b):
         return "" if b.get("cost_usd") is None else f"{b['cost_usd']:.4f}"
 
-    lines = ["# Final cost summary", "", f"Ledger: `{summary['ledger']}` ({summary['overall']['events']} events).", "",
+    title = "Final cost summary" if summary["final"] else "Cost summary (interim, not final)"
+    lines = [f"# {title}", "", f"Ledger: `{summary['ledger']}` ({summary['overall']['events']} events).",
+             f"Grid (`{summary['grid_out']}`): {summary['grid_status']}.", ""]
+    if summary["call_allowance"]:
+        lines += [f"Call allowance: {summary['overall']['api_calls']} of {summary['call_allowance']} used, "
+                  f"{summary['call_allowance_remaining']} remaining.", ""]
+    lines += [
              "| scope | events | failed or partial | api_calls | input_tokens | output_tokens | total_tokens | cost_usd |",
              "|---|---|---|---|---|---|---|---|"]
     entries = [(f"phase: {k}", v) for k, v in summary["by_phase"].items()]
     entries += [(SCOPES[k], v) for k, v in summary["by_scope"].items()]
-    entries.append(("overall", summary["overall"]))
+    entries += [("pilot total (collection + pilot updates)", summary["pilot_total"]),
+                ("incremental grid usage", summary["grid_incremental"]),
+                ("cumulative overall", summary["overall"])]
     for name, b in entries:
         bad = sum(n for s, n in b["events_by_status"].items() if s != "completed")
         lines.append(f"| {name} | {b['events']} | {bad} | {b['api_calls']} | {b['input_tokens']} | "
@@ -95,7 +103,7 @@ def markdown(summary: dict) -> str:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--cost-csv", type=Path, default=ROOT / "results" / "cost.csv")
-    parser.add_argument("--grid-out", type=Path, default=ROOT / "results" / "grid",
+    parser.add_argument("--grid-out", type=Path, default=ROOT / "results" / "grid_embedded_wrong_values",
                         help="grid output folder, used to cross-check grid ledger rows against run logs")
     parser.add_argument("--report-dir", type=Path, default=ROOT / "results" / "cost_report")
     parser.add_argument("--call-limit", type=int, default=None, help="approved cumulative API call allowance")
@@ -113,6 +121,7 @@ def main(argv: list[str] | None = None) -> int:
     by_phase = {p: block([r for r in rows if r["phase"] == p], pricing) for p in ("collection", "update")}
     by_scope = {s: block([r for r in rows if scope(r) == s], pricing) for s in SCOPES}
     overall = block(rows, pricing)
+    pilot_total = block([r for r in rows if not is_grid_event(r)], pricing)
     for key in METRICS:
         if sum(b[key] for b in by_scope.values()) != overall[key] or sum(b[key] for b in by_phase.values()) != overall[key]:
             problems.append(f"{key}: scope or phase totals do not add up to the overall total")
@@ -130,8 +139,15 @@ def main(argv: list[str] | None = None) -> int:
         notes.append("Approved cumulative call allowance not given.")
     ledger_path = args.cost_csv.resolve()
     shown = ledger_path.relative_to(ROOT) if ledger_path.is_relative_to(ROOT) else ledger_path
-    summary = {"ledger": str(shown), "overall": overall, "by_phase": by_phase, "by_scope": by_scope,
+    status_path = args.grid_out / "report" / "grid_status.json"
+    grid_status = (json.loads(status_path.read_text(encoding="utf-8"))["grid_status"] if status_path.is_file()
+                   else "no grid export yet")
+    final = grid_status.startswith("complete")
+    summary = {"ledger": str(shown), "grid_out": str(args.grid_out.relative_to(ROOT) if args.grid_out.resolve().is_relative_to(ROOT) else args.grid_out),
+               "grid_status": grid_status, "final": final, "overall": overall, "by_phase": by_phase, "by_scope": by_scope,
+               "pilot_total": pilot_total, "grid_incremental": by_scope["grid_update"],
                "call_allowance": args.call_limit,
+               "call_allowance_remaining": (args.call_limit - overall["api_calls"]) if args.call_limit else None,
                "call_allowance_used_fraction": (round(overall["api_calls"] / args.call_limit, 4)
                                                 if args.call_limit else None),
                "pricing": {"input_per_mtok": pricing.input_per_mtok, "output_per_mtok": pricing.output_per_mtok,

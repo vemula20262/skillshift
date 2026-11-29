@@ -1,5 +1,8 @@
 {
   "ledger": "results/cost.csv",
+  "grid_out": "results/grid_embedded_wrong_values",
+  "grid_status": "no grid export yet",
+  "final": false,
   "overall": {
     "api_calls": 303,
     "input_tokens": 673391,
@@ -77,8 +80,32 @@
       "events_by_status": {}
     }
   },
-  "call_allowance": 350,
-  "call_allowance_used_fraction": 0.8657,
+  "pilot_total": {
+    "api_calls": 303,
+    "input_tokens": 673391,
+    "output_tokens": 157751,
+    "total_tokens": 831142,
+    "infra_failures": 3,
+    "events": 40,
+    "cost_usd": null,
+    "events_by_status": {
+      "completed": 38,
+      "partial": 2
+    }
+  },
+  "grid_incremental": {
+    "cost_usd": null,
+    "events": 0,
+    "api_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "infra_failures": 0,
+    "events_by_status": {}
+  },
+  "call_allowance": 4000,
+  "call_allowance_remaining": 3697,
+  "call_allowance_used_fraction": 0.0757,
   "pricing": {
     "input_per_mtok": null,
     "output_per_mtok": null,
