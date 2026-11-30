@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title id="t">Cumulative recorded API calls against the 4,000-call allowance</title>
+<desc id="d">3805 recorded calls over 95 ledger events: NVIDIA collection, pilot and partial grid, then the OpenRouter grid. 195 calls remain; an unrecorded NVIDIA attempt of about 54-56 calls is shown separately.</desc>
+<style>.bg{fill:#fcfcfb}.ink{fill:#0b0b0b}.ink2{fill:#52514e}.grid{stroke:#e4e3df}.nv{stroke:#2a78d6}.nvf{fill:#2a78d6}.or{stroke:#eb6834}.orf{fill:#eb6834}.lim{stroke:#52514e}@media (prefers-color-scheme: dark){.bg{fill:#1a1a19}.ink{fill:#f0efec}.ink2{fill:#c3c2b7}.grid{stroke:#3a3a37}.nv{stroke:#3987e5}.nvf{fill:#3987e5}.or{stroke:#d95926}.orf{fill:#d95926}.lim{stroke:#c3c2b7}}</style>
+<rect class="bg" width="760" height="400" rx="8"/>
+<text class="ink" x="64" y="24" font-size="15" font-weight="600">Cumulative recorded API calls</text>
+<text class="ink2" x="64" y="42" font-size="12">3,805 of 4,000 allowance used, 195 remaining (before the unrecorded NVIDIA gap)</text>
+<line class="grid" x1="64" x2="610" y1="350.0" y2="350.0" stroke-width="1"/>
+<text class="ink2" x="56" y="354.0" font-size="11" text-anchor="end">0</text>
+<line class="grid" x1="64" x2="610" y1="290.9" y2="290.9" stroke-width="1"/>
+<text class="ink2" x="56" y="294.9" font-size="11" text-anchor="end">1,000</text>
+<line class="grid" x1="64" x2="610" y1="231.8" y2="231.8" stroke-width="1"/>
+<text class="ink2" x="56" y="235.8" font-size="11" text-anchor="end">2,000</text>
+<line class="grid" x1="64" x2="610" y1="172.7" y2="172.7" stroke-width="1"/>
+<text class="ink2" x="56" y="176.7" font-size="11" text-anchor="end">3,000</text>
+<line class="grid" x1="64" x2="610" y1="113.6" y2="113.6" stroke-width="1"/>
+<text class="ink2" x="56" y="117.6" font-size="11" text-anchor="end">4,000</text>
+<text class="ink2" x="337.0" y="386" font-size="11" text-anchor="middle">Ledger event (chronological, 95 events)</text>
+<text class="ink2" x="64.0" y="366" font-size="11" text-anchor="middle">0</text>
+<text class="ink2" x="610.0" y="366" font-size="11" text-anchor="middle">95</text>
+<line class="lim" x1="64" x2="610" y1="113.6" y2="113.6" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text class="ink2" x="70" y="107.6" font-size="11">Allowance 4,000 calls</text>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M64.0,350.0V349.9H69.7"><title>nvidia collection: collection:dev_original:20261107T013030Z:f18159b6 (completed), 2 calls, 3,202 tokens; cumulative 2</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M69.7,349.9V349.8H75.5"><title>nvidia collection: collection:dev_original:20261107T013111Z:bbfc36eb (completed), 2 calls, 3,129 tokens; cumulative 4</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M75.5,349.8V349.6H81.2"><title>nvidia collection: collection:dev_original:20261107T013209Z:8cc47624 (completed), 2 calls, 2,757 tokens; cumulative 6</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M81.2,349.6V349.5H87.0"><title>nvidia collection: collection:dev_original:20261107T013219Z:56b90912 (completed), 2 calls, 2,081 tokens; cumulative 8</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M87.0,349.5V349.4H92.7"><title>nvidia collection: collection:dev_original:20261107T013227Z:77a3afef (completed), 2 calls, 2,573 tokens; cumulative 10</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M92.7,349.4V349.3H98.5"><title>nvidia collection: collection:dev_original:20261107T013255Z:70af215e (completed), 2 calls, 5,468 tokens; cumulative 12</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M98.5,349.3V349.2H104.2"><title>nvidia collection: collection:dev_original:20261107T013428Z:51d34b08 (completed), 2 calls, 3,507 tokens; cumulative 14</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M104.2,349.2V349.1H110.0"><title>nvidia collection: collection:dev_original:20261107T013443Z:ec50f026 (completed), 2 calls, 2,080 tokens; cumulative 16</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M110.0,349.1V348.9H115.7"><title>nvidia collection: collection:dev_original:20261107T013507Z:25ac8a82 (completed), 2 calls, 4,557 tokens; cumulative 18</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M115.7,348.9V348.8H121.5"><title>nvidia collection: collection:dev_original:20261107T013548Z:e82b126e (completed), 2 calls, 4,033 tokens; cumulative 20</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M121.5,348.8V348.7H127.2"><title>nvidia collection: collection:dev_original:20261107T013633Z:90304e37 (completed), 2 calls, 2,791 tokens; cumulative 22</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M127.2,348.7V348.6H133.0"><title>nvidia collection: collection:dev_original:20261107T013643Z:82a4470e (completed), 2 calls, 2,021 tokens; cumulative 24</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M133.0,348.6V348.5H138.7"><title>nvidia collection: collection:dev_original:20261107T013709Z:136e69c2 (completed), 2 calls, 3,052 tokens; cumulative 26</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M138.7,348.5V348.3H144.5"><title>nvidia collection: collection:dev_original:20261107T013802Z:a9c6bca0 (completed), 2 calls, 2,819 tokens; cumulative 28</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M144.5,348.3V348.2H150.2"><title>nvidia collection: collection:dev_original:20261107T013845Z:d8db757a (completed), 2 calls, 3,466 tokens; cumulative 30</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M150.2,348.2V348.2H156.0"><title>nvidia collection: collection:dev_original:20261107T013928Z:00840206 (completed), 1 calls, 1,357 tokens; cumulative 31</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M156.0,348.2V348.2H161.7"><title>nvidia collection: collection:dev_original:20261107T020746Z:9b789825 (completed), 0 calls, 0 tokens; cumulative 31</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M161.7,348.2V348.0H167.5"><title>nvidia collection: collection:dev_original:20261107T021113Z:efe1f46f (completed), 2 calls, 3,651 tokens; cumulative 33</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M167.5,348.0V347.9H173.2"><title>nvidia collection: collection:dev_original:20261107T021229Z:3315c979 (completed), 3 calls, 4,782 tokens; cumulative 36</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M173.2,347.9V347.6H178.9"><title>nvidia collection: collection:dev_original:20261107T021323Z:c7eed349 (completed), 4 calls, 6,196 tokens; cumulative 40</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M178.9,347.6V347.5H184.7"><title>nvidia collection: collection:dev_original:20261107T021432Z:4e513296 (completed), 2 calls, 2,717 tokens; cumulative 42</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M184.7,347.5V347.4H190.4"><title>nvidia collection: collection:dev_original:20261107T021529Z:61e866b7 (completed), 2 calls, 4,175 tokens; cumulative 44</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M190.4,347.4V347.3H196.2"><title>nvidia collection: collection:dev_original:20261107T021619Z:8f939542 (completed), 2 calls, 2,954 tokens; cumulative 46</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M196.2,347.3V347.2H201.9"><title>nvidia collection: collection:dev_original:20261107T021656Z:20222f26 (completed), 2 calls, 2,042 tokens; cumulative 48</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M201.9,347.2V347.0H207.7"><title>nvidia collection: collection:dev_original:20261107T021722Z:92059d0c (completed), 2 calls, 4,031 tokens; cumulative 50</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M207.7,347.0V346.9H213.4"><title>nvidia collection: collection:dev_original:20261107T021849Z:664d2589 (completed), 2 calls, 3,353 tokens; cumulative 52</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M213.4,346.9V346.8H219.2"><title>nvidia collection: collection:dev_original:20261107T021927Z:236e4d89 (completed), 2 calls, 2,490 tokens; cumulative 54</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M219.2,346.8V346.7H224.9"><title>nvidia collection: collection:dev_original:20261107T022010Z:82bd911b (completed), 2 calls, 3,850 tokens; cumulative 56</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M224.9,346.7V346.6H230.7"><title>nvidia collection: collection:dev_original:20261107T022108Z:5f199c04 (completed), 2 calls, 4,226 tokens; cumulative 58</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M230.7,346.6V346.5H236.4"><title>nvidia collection: collection:dev_original:20261107T022226Z:48710b33 (completed), 2 calls, 2,493 tokens; cumulative 60</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M236.4,346.5V346.3H242.2"><title>nvidia collection: collection:dev_original:20261107T022300Z:7db5ad6a (completed), 2 calls, 2,250 tokens; cumulative 62</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M242.2,346.3V346.3H247.9"><title>nvidia collection: collection:dev_original:20261107T022351Z:0c6946af (completed), 1 calls, 1,864 tokens; cumulative 63</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M247.9,346.3V346.3H253.7"><title>nvidia pilot: update:C0__unfiltered__seed0:1 (partial), 0 calls, 0 tokens; cumulative 63</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M253.7,346.3V346.3H259.4"><title>nvidia pilot: update:C0__unfiltered__seed0:2 (partial), 0 calls, 0 tokens; cumulative 63</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M259.4,346.3V342.5H265.2"><title>nvidia pilot: update:C0__unfiltered__seed0:3 (completed), 64 calls, 156,938 tokens; cumulative 127</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M265.2,342.5V340.4H270.9"><title>nvidia pilot: update:C0__exact_dedup__seed0:1 (completed), 35 calls, 117,262 tokens; cumulative 162</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M270.9,340.4V338.3H276.7"><title>nvidia pilot: update:C0__source_balanced__seed0:1 (completed), 36 calls, 114,796 tokens; cumulative 198</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M276.7,338.3V336.2H282.4"><title>nvidia pilot: update:C1_50__unfiltered__seed0:1 (completed), 35 calls, 105,872 tokens; cumulative 233</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M282.4,336.2V334.2H288.1"><title>nvidia pilot: update:C1_50__exact_dedup__seed0:1 (completed), 35 calls, 123,023 tokens; cumulative 268</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M288.1,334.2V332.1H293.9"><title>nvidia pilot: update:C1_50__source_balanced__seed0:1 (completed), 35 calls, 113,284 tokens; cumulative 303</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M293.9,332.1V324.6H299.6"><title>nvidia grid: update:grid:C0__unfiltered__seed0:1 (completed), 126 calls, 259,347 tokens; cumulative 429</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M299.6,324.6V320.7H305.4"><title>nvidia grid: update:grid:C0__exact_dedup__seed0:1 (completed), 66 calls, 170,508 tokens; cumulative 495</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M305.4,320.7V317.0H311.1"><title>nvidia grid: update:grid:C0__semantic_dedup__seed0:1 (completed), 63 calls, 138,693 tokens; cumulative 558</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M311.1,317.0V313.1H316.9"><title>nvidia grid: update:grid:C0__source_balanced__seed0:1 (completed), 66 calls, 177,535 tokens; cumulative 624</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M316.9,313.1V309.3H322.6"><title>nvidia grid: update:grid:C0__source_behavior__seed0:1 (completed), 65 calls, 191,971 tokens; cumulative 689</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M322.6,309.3V309.3H328.4"><title>nvidia grid: update:grid:C1_50__exact_dedup__seed0:1 (partial), 0 calls, 0 tokens; cumulative 689</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M328.4,309.3V305.4H334.1"><title>nvidia grid: update:grid:C1_50__unfiltered__seed0:1 (completed), 65 calls, 181,504 tokens; cumulative 754</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M334.1,305.4V301.6H339.9"><title>nvidia grid: update:grid:C1_50__exact_dedup__seed0:2 (completed), 64 calls, 188,990 tokens; cumulative 818</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M339.9,301.6V300.6H345.6"><title>nvidia grid: update:grid:C1_50__semantic_dedup__seed0:1 (failed), 17 calls, 46,694 tokens; cumulative 835</title></path>
+<path class="nv" fill="none" stroke-width="2" stroke-linejoin="round" d="M345.6,300.6V300.6H351.4"><title>nvidia grid: update:grid:C1_50__semantic_dedup__seed0:2 (failed), 0 calls, 0 tokens; cumulative 835</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M351.4,300.6V293.3H357.1"><title>openrouter grid: update:C0__unfiltered__seed0:1 (completed), 125 calls, 276,308 tokens; cumulative 960</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M357.1,293.3V289.4H362.9"><title>openrouter grid: update:C0__exact_dedup__seed0:1 (completed), 66 calls, 199,087 tokens; cumulative 1,026</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M362.9,289.4V285.6H368.6"><title>openrouter grid: update:C0__semantic_dedup__seed0:1 (completed), 63 calls, 145,106 tokens; cumulative 1,089</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M368.6,285.6V281.8H374.4"><title>openrouter grid: update:C0__source_balanced__seed0:1 (completed), 64 calls, 169,476 tokens; cumulative 1,153</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M374.4,281.8V278.0H380.1"><title>openrouter grid: update:C0__source_behavior__seed0:1 (completed), 65 calls, 189,710 tokens; cumulative 1,218</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M380.1,278.0V274.2H385.9"><title>openrouter grid: update:C1_50__unfiltered__seed0:1 (completed), 65 calls, 186,430 tokens; cumulative 1,283</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M385.9,274.2V270.3H391.6"><title>openrouter grid: update:C1_50__exact_dedup__seed0:1 (completed), 65 calls, 182,252 tokens; cumulative 1,348</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M391.6,270.3V266.7H397.3"><title>openrouter grid: update:C1_50__semantic_dedup__seed0:1 (completed), 62 calls, 121,183 tokens; cumulative 1,410</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M397.3,266.7V262.8H403.1"><title>openrouter grid: update:C1_50__source_balanced__seed0:1 (completed), 65 calls, 175,373 tokens; cumulative 1,475</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M403.1,262.8V258.9H408.8"><title>openrouter grid: update:C1_50__source_behavior__seed0:1 (completed), 66 calls, 195,724 tokens; cumulative 1,541</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M408.8,258.9V255.1H414.6"><title>openrouter grid: update:C3__unfiltered__seed0:1 (completed), 65 calls, 189,494 tokens; cumulative 1,606</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M414.6,255.1V251.2H420.3"><title>openrouter grid: update:C3__exact_dedup__seed0:1 (completed), 66 calls, 183,698 tokens; cumulative 1,672</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M420.3,251.2V247.4H426.1"><title>openrouter grid: update:C3__semantic_dedup__seed0:1 (completed), 63 calls, 143,421 tokens; cumulative 1,735</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M426.1,247.4V243.6H431.8"><title>openrouter grid: update:C3__source_balanced__seed0:1 (completed), 65 calls, 181,375 tokens; cumulative 1,800</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M431.8,243.6V239.8H437.6"><title>openrouter grid: update:C3__source_behavior__seed0:1 (completed), 65 calls, 173,351 tokens; cumulative 1,865</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M437.6,239.8V235.9H443.3"><title>openrouter grid: update:C0__unfiltered__seed1:1 (completed), 66 calls, 189,362 tokens; cumulative 1,931</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M443.3,235.9V232.0H449.1"><title>openrouter grid: update:C0__exact_dedup__seed1:1 (completed), 66 calls, 201,166 tokens; cumulative 1,997</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M449.1,232.0V228.2H454.8"><title>openrouter grid: update:C0__semantic_dedup__seed1:1 (completed), 63 calls, 130,981 tokens; cumulative 2,060</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M454.8,228.2V224.3H460.6"><title>openrouter grid: update:C0__source_balanced__seed1:1 (completed), 66 calls, 185,011 tokens; cumulative 2,126</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M460.6,224.3V220.5H466.3"><title>openrouter grid: update:C0__source_behavior__seed1:1 (completed), 65 calls, 165,693 tokens; cumulative 2,191</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M466.3,220.5V216.6H472.1"><title>openrouter grid: update:C1_50__unfiltered__seed1:1 (completed), 65 calls, 178,528 tokens; cumulative 2,256</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M472.1,216.6V212.8H477.8"><title>openrouter grid: update:C1_50__exact_dedup__seed1:1 (completed), 65 calls, 190,778 tokens; cumulative 2,321</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M477.8,212.8V209.1H483.6"><title>openrouter grid: update:C1_50__semantic_dedup__seed1:1 (completed), 63 calls, 157,114 tokens; cumulative 2,384</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M483.6,209.1V205.2H489.3"><title>openrouter grid: update:C1_50__source_balanced__seed1:1 (completed), 65 calls, 178,452 tokens; cumulative 2,449</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M489.3,205.2V201.6H495.1"><title>openrouter grid: update:C1_50__source_behavior__seed1:1 (completed), 62 calls, 149,903 tokens; cumulative 2,511</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M495.1,201.6V197.7H500.8"><title>openrouter grid: update:C3__unfiltered__seed1:1 (completed), 66 calls, 174,980 tokens; cumulative 2,577</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M500.8,197.7V193.8H506.5"><title>openrouter grid: update:C3__exact_dedup__seed1:1 (completed), 65 calls, 179,077 tokens; cumulative 2,642</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M506.5,193.8V190.2H512.3"><title>openrouter grid: update:C3__semantic_dedup__seed1:1 (completed), 62 calls, 133,272 tokens; cumulative 2,704</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M512.3,190.2V186.3H518.0"><title>openrouter grid: update:C3__source_balanced__seed1:1 (completed), 65 calls, 186,978 tokens; cumulative 2,769</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M518.0,186.3V182.4H523.8"><title>openrouter grid: update:C3__source_behavior__seed1:1 (completed), 66 calls, 178,328 tokens; cumulative 2,835</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M523.8,182.4V178.6H529.5"><title>openrouter grid: update:C0__unfiltered__seed2:1 (completed), 65 calls, 173,997 tokens; cumulative 2,900</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M529.5,178.6V174.7H535.3"><title>openrouter grid: update:C0__exact_dedup__seed2:1 (completed), 65 calls, 172,842 tokens; cumulative 2,965</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M535.3,174.7V171.0H541.0"><title>openrouter grid: update:C0__semantic_dedup__seed2:1 (completed), 63 calls, 144,339 tokens; cumulative 3,028</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M541.0,171.0V167.2H546.8"><title>openrouter grid: update:C0__source_balanced__seed2:1 (completed), 65 calls, 190,403 tokens; cumulative 3,093</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M546.8,167.2V163.3H552.5"><title>openrouter grid: update:C0__source_behavior__seed2:1 (completed), 66 calls, 183,534 tokens; cumulative 3,159</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M552.5,163.3V159.4H558.3"><title>openrouter grid: update:C1_50__unfiltered__seed2:1 (completed), 65 calls, 179,925 tokens; cumulative 3,224</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M558.3,159.4V155.6H564.0"><title>openrouter grid: update:C1_50__exact_dedup__seed2:1 (completed), 65 calls, 175,394 tokens; cumulative 3,289</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M564.0,155.6V151.9H569.8"><title>openrouter grid: update:C1_50__semantic_dedup__seed2:1 (completed), 63 calls, 142,822 tokens; cumulative 3,352</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M569.8,151.9V148.0H575.5"><title>openrouter grid: update:C1_50__source_balanced__seed2:1 (completed), 66 calls, 181,430 tokens; cumulative 3,418</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M575.5,148.0V144.1H581.3"><title>openrouter grid: update:C1_50__source_behavior__seed2:1 (completed), 65 calls, 189,857 tokens; cumulative 3,483</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M581.3,144.1V140.3H587.0"><title>openrouter grid: update:C3__unfiltered__seed2:1 (completed), 65 calls, 189,530 tokens; cumulative 3,548</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M587.0,140.3V136.5H592.8"><title>openrouter grid: update:C3__exact_dedup__seed2:1 (completed), 64 calls, 154,978 tokens; cumulative 3,612</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M592.8,136.5V132.8H598.5"><title>openrouter grid: update:C3__semantic_dedup__seed2:1 (completed), 63 calls, 147,222 tokens; cumulative 3,675</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M598.5,132.8V128.9H604.3"><title>openrouter grid: update:C3__source_balanced__seed2:1 (completed), 65 calls, 196,515 tokens; cumulative 3,740</title></path>
+<path class="or" fill="none" stroke-width="2" stroke-linejoin="round" d="M604.3,128.9V125.1H610.0"><title>openrouter grid: update:C3__source_behavior__seed2:1 (completed), 65 calls, 183,251 tokens; cumulative 3,805</title></path>
+<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="nv" x1="0" y1="0" x2="0" y2="6" stroke-width="2"/></pattern></defs>
+<rect x="612.0" y="121.8" width="8" height="3.3" fill="url(#hatch)"><title>Unrecorded NVIDIA overlap attempt: about 54-56 calls (log-derived)</title></rect>
+<text class="ink" x="345.4" y="290.6" font-size="11" text-anchor="end">NVIDIA: 835 calls</text>
+<text class="ink" x="626.0" y="129.1" font-size="11" text-anchor="start">OpenRouter: 2,970 calls</text>
+<line class="nv" x1="64" x2="78" y1="64" y2="64" stroke-width="2"/>
+<text class="ink2" x="84" y="68" font-size="11">NVIDIA (collection, pilot, partial grid)</text>
+<line class="or" x1="314" x2="328" y1="64" y2="64" stroke-width="2"/>
+<text class="ink2" x="334" y="68" font-size="11">OpenRouter (grid)</text>
+<rect x="444" y="59" width="14" height="10" fill="url(#hatch)"/>
+<text class="ink2" x="464" y="68" font-size="11">Unrecorded NVIDIA attempt (54-56)</text>
+</svg>

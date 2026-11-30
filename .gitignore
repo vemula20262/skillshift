@@ -10,6 +10,10 @@ data/raw/
 /results/*
 !/results/cost.csv
 !/results/cost_openrouter.csv
+!/results/cost_nvidia_grid.csv
+!/results/runs.csv
+!/results/runs.md
+!/results/cost_report/
 !/results/pilot/
 /results/pilot/*
 !/results/pilot/report/

@@ -1,0 +1,186 @@
+{
+  "status": "final",
+  "grid_status": "complete: 45 of 45 runs",
+  "grid_source": "results/grid_openrouter/report/ (OpenRouter, z-ai/glm-5.3-flash:nitro)",
+  "ledgers": {
+    "nvidia_collection_and_pilot": "results/cost.csv",
+    "nvidia_grid": "results/cost_nvidia_grid.csv",
+    "openrouter_grid": "results/cost_openrouter.csv"
+  },
+  "nvidia_source_check": {
+    "rows": 50,
+    "sha256": "967dd35a75caf0dd7138cee102ba9b3d61e48969da7b2e5985b9694536bd5e3d"
+  },
+  "event_key": "(provider, event_id)",
+  "by_provider_and_scope": [
+    {
+      "provider": "nvidia",
+      "scope": "collection",
+      "api_calls": 63,
+      "input_tokens": 69161,
+      "output_tokens": 30806,
+      "total_tokens": 99967,
+      "events": 32,
+      "failed_or_partial_events": 0,
+      "infra_failures": 3
+    },
+    {
+      "provider": "nvidia",
+      "scope": "pilot",
+      "api_calls": 240,
+      "input_tokens": 604230,
+      "output_tokens": 126945,
+      "total_tokens": 731175,
+      "events": 8,
+      "failed_or_partial_events": 2,
+      "infra_failures": 0
+    },
+    {
+      "provider": "nvidia",
+      "scope": "grid",
+      "api_calls": 532,
+      "input_tokens": 1094018,
+      "output_tokens": 261224,
+      "total_tokens": 1355242,
+      "events": 10,
+      "failed_or_partial_events": 3,
+      "infra_failures": 0
+    },
+    {
+      "provider": "openrouter",
+      "scope": "grid",
+      "api_calls": 2970,
+      "input_tokens": 6200513,
+      "output_tokens": 1697137,
+      "total_tokens": 7897650,
+      "events": 45,
+      "failed_or_partial_events": 0,
+      "infra_failures": 0
+    }
+  ],
+  "by_provider": [
+    {
+      "provider": "nvidia",
+      "api_calls": 835,
+      "input_tokens": 1767409,
+      "output_tokens": 418975,
+      "total_tokens": 2186384,
+      "events": 50,
+      "failed_or_partial_events": 5,
+      "infra_failures": 3
+    },
+    {
+      "provider": "openrouter",
+      "api_calls": 2970,
+      "input_tokens": 6200513,
+      "output_tokens": 1697137,
+      "total_tokens": 7897650,
+      "events": 45,
+      "failed_or_partial_events": 0,
+      "infra_failures": 0
+    }
+  ],
+  "overall_recorded": {
+    "api_calls": 3805,
+    "input_tokens": 7967922,
+    "output_tokens": 2116112,
+    "total_tokens": 10084034,
+    "events": 95,
+    "failed_or_partial_events": 5,
+    "infra_failures": 3
+  },
+  "nvidia_grid_attempts": [
+    {
+      "event_id": "update:grid:C0__unfiltered__seed0:1",
+      "status": "completed",
+      "api_calls": 126,
+      "total_tokens": 259347,
+      "note": ""
+    },
+    {
+      "event_id": "update:grid:C0__exact_dedup__seed0:1",
+      "status": "completed",
+      "api_calls": 66,
+      "total_tokens": 170508,
+      "note": ""
+    },
+    {
+      "event_id": "update:grid:C0__semantic_dedup__seed0:1",
+      "status": "completed",
+      "api_calls": 63,
+      "total_tokens": 138693,
+      "note": ""
+    },
+    {
+      "event_id": "update:grid:C0__source_balanced__seed0:1",
+      "status": "completed",
+      "api_calls": 66,
+      "total_tokens": 177535,
+      "note": ""
+    },
+    {
+      "event_id": "update:grid:C0__source_behavior__seed0:1",
+      "status": "completed",
+      "api_calls": 65,
+      "total_tokens": 191971,
+      "note": ""
+    },
+    {
+      "event_id": "update:grid:C1_50__exact_dedup__seed0:1",
+      "status": "partial",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "note": "KeyboardInterrupt: "
+    },
+    {
+      "event_id": "update:grid:C1_50__unfiltered__seed0:1",
+      "status": "completed",
+      "api_calls": 65,
+      "total_tokens": 181504,
+      "note": ""
+    },
+    {
+      "event_id": "update:grid:C1_50__exact_dedup__seed0:2",
+      "status": "completed",
+      "api_calls": 64,
+      "total_tokens": 188990,
+      "note": ""
+    },
+    {
+      "event_id": "update:grid:C1_50__semantic_dedup__seed0:1",
+      "status": "failed",
+      "api_calls": 17,
+      "total_tokens": 46694,
+      "note": "RuntimeError: 16 of 30 val tasks got no model response (llm-call-failed: RuntimeError: LLM call failed after 5 retries: Error code: 429); stopping so the score is not counted"
+    },
+    {
+      "event_id": "update:grid:C1_50__semantic_dedup__seed0:2",
+      "status": "failed",
+      "api_calls": 0,
+      "total_tokens": 0,
+      "note": "RuntimeError: 2 optimizer calls got no response (RuntimeError: LLM call failed after 3 retries: Error code: 429); stopping so the edit is not built from partial feedback"
+    }
+  ],
+  "unrecorded_usage": [
+    {
+      "provider": "nvidia",
+      "scope": "grid",
+      "event": "update:grid:C1_50__exact_dedup__seed0 (overlapping runner, second attempt)",
+      "api_calls_min": 54,
+      "api_calls_max": 56,
+      "tokens": null,
+      "basis": "log-derived: 3 analyst + 30 val + 21 test responses + 0-2 merge calls; tokens not logged"
+    }
+  ],
+  "allowance": {
+    "call_limit": 4000,
+    "recorded_calls": 3805,
+    "remaining_recorded": 195,
+    "remaining_including_gap": [
+      139,
+      141
+    ]
+  },
+  "usd": null,
+  "usd_note": "Not reported: no billing or pricing data is recorded for either provider."
+}
