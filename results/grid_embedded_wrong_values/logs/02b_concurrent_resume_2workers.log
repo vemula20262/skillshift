@@ -1,0 +1,266 @@
+{
+  "problems": [],
+  "run_problems": [],
+  "completed": 6,
+  "total": 45,
+  "api_calls_so_far": 754,
+  "runs": {
+    "C0__unfiltered__seed0": {
+      "state": "completed",
+      "problems": []
+    },
+    "C0__exact_dedup__seed0": {
+      "state": "completed",
+      "problems": []
+    },
+    "C0__semantic_dedup__seed0": {
+      "state": "completed",
+      "problems": []
+    },
+    "C0__source_balanced__seed0": {
+      "state": "completed",
+      "problems": []
+    },
+    "C0__source_behavior__seed0": {
+      "state": "completed",
+      "problems": []
+    },
+    "C1_50__unfiltered__seed0": {
+      "state": "completed",
+      "problems": []
+    },
+    "C1_50__exact_dedup__seed0": {
+      "state": "partial",
+      "problems": [
+        "C1_50__exact_dedup__seed0: run directory exists without run.json"
+      ]
+    },
+    "C1_50__semantic_dedup__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__source_balanced__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__source_behavior__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__unfiltered__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__exact_dedup__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__semantic_dedup__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__source_balanced__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__source_behavior__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__unfiltered__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__exact_dedup__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__semantic_dedup__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__source_balanced__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__source_behavior__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__unfiltered__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__exact_dedup__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__semantic_dedup__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__source_balanced__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__source_behavior__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__unfiltered__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__exact_dedup__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__semantic_dedup__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__source_balanced__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__source_behavior__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__unfiltered__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__exact_dedup__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__semantic_dedup__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__source_balanced__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__source_behavior__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__unfiltered__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__exact_dedup__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__semantic_dedup__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__source_balanced__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__source_behavior__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__unfiltered__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__exact_dedup__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__semantic_dedup__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__source_balanced__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__source_behavior__seed2": {
+      "state": "missing",
+      "problems": []
+    }
+  }
+}
+[grid] C1_50__exact_dedup__seed0: moved partial run to results/grid_embedded_wrong_values/partial/C1_50__exact_dedup__seed0/20261129T235145Z
+    [2/6 REFLECT minibatch] failure=10→2 groups  success=2→1 groups  (M=8, L=4, workers=2)
+      [analyst] 1/3 minibatch_fail_001 (2 trajs) → 1 edits
+      [analyst] 2/3 minibatch_succ_000 (2 trajs) → 4 edits
+      [analyst] 3/3 minibatch_fail_000 (8 trajs) → 2 edits
+  [spreadsheet codegen-single] total=30 done=30 pending=0 workers=2 task_timeout=120s
+  [spreadsheet codegen-single] total=30 done=0 pending=30 workers=2 task_timeout=120s
+    1/30 id=269-44     FAIL  turns=1   cases=0/1  dt=11s
+    2/30 id=46240      PASS  turns=1   cases=1/1  dt=12s
+    3/30 id=41265      PASS  turns=1   cases=1/1  dt=21s
+    4/30 id=41978      PASS  turns=1   cases=1/1  dt=23s
+    5/30 id=53647      FAIL  turns=1   cases=0/1  dt=34s
+    6/30 id=53449      PASS  turns=1   cases=1/1  dt=41s
+    7/30 id=5835       FAIL  turns=1   cases=0/1  dt=55s
+    8/30 id=61-4       FAIL  turns=1   cases=0/1  dt=59s
+    9/30 id=24-23      FAIL  turns=1   cases=0/1  dt=66s
+    10/30 id=440-24     PASS  turns=1   cases=1/1  dt=69s
+    11/30 id=57033      PASS  turns=1   cases=1/1  dt=77s
+    12/30 id=157-4      PASS  turns=1   cases=1/1  dt=77s
+    13/30 id=269-43     PASS  turns=1   cases=1/1  dt=85s
+    14/30 id=34210      PASS  turns=1   cases=1/1  dt=92s
+    15/30 id=42526      PASS  turns=1   cases=1/1  dt=95s
+    16/30 id=32293      FAIL  turns=1   cases=0/1  dt=99s
+    17/30 id=51249      PASS  turns=1   cases=1/1  dt=111s
+    18/30 id=50682      FAIL  turns=1   cases=0/1  dt=112s
+    19/30 id=45372      FAIL  turns=1   cases=0/1  dt=119s
+    20/30 id=267-21     PASS  turns=1   cases=1/1  dt=129s
+    21/30 id=57612      PASS  turns=1   cases=1/1  dt=136s
+    22/30 id=325-44     FAIL  turns=1   cases=0/1  dt=145s
+    23/30 id=50971      PASS  turns=1   cases=1/1  dt=155s
+    24/30 id=53161      FAIL  turns=1   cases=0/1  dt=169s
+    25/30 id=359-21     PASS  turns=1   cases=1/1  dt=177s
+    26/30 id=488-14     PASS  turns=1   cases=1/1  dt=189s
+    27/30 id=9391       FAIL  turns=1   cases=0/1  dt=192s
+    28/30 id=55979      FAIL  turns=1   cases=0/1  dt=215s
+    29/30 id=448-11     PASS  turns=1   cases=1/1  dt=222s
+    30/30 id=45937      FAIL  turns=1   cases=0/1  dt=257s
+  [spreadsheet codegen-single] total=30 done=30 pending=0 workers=2 task_timeout=120s
+  [spreadsheet codegen-single] total=30 done=0 pending=30 workers=2 task_timeout=120s
+    1/30 id=334-11     PASS  turns=1   cases=1/1  dt=7s
+    2/30 id=39046      PASS  turns=1   cases=1/1  dt=11s
+    3/30 id=304-35     PASS  turns=1   cases=1/1  dt=35s
+    4/30 id=59129      FAIL  turns=1   cases=0/1  dt=45s
+    5/30 id=477-45     PASS  turns=1   cases=1/1  dt=46s
+    6/30 id=32562      PASS  turns=1   cases=1/1  dt=50s
+    7/30 id=50250      PASS  turns=1   cases=1/1  dt=69s
+    8/30 id=183-8      FAIL  turns=1   cases=0/1  dt=74s
+    9/30 id=35739      FAIL  turns=1   cases=0/1  dt=92s
+    10/30 id=44296      PASS  turns=1   cases=1/1  dt=102s
+    11/30 id=395-36     FAIL  turns=1   cases=0/1  dt=131s
+    12/30 id=17111      PASS  turns=1   cases=1/1  dt=134s
+    13/30 id=50486      FAIL  turns=1   cases=0/1  dt=171s
+    14/30 id=38703      PASS  turns=1   cases=1/1  dt=202s
+    15/30 id=56419      FAIL  turns=1   cases=0/1  dt=276s
+    16/30 id=47827      PASS  turns=1   cases=1/1  dt=310s
+    17/30 id=37378      PASS  turns=1   cases=1/1  dt=381s
+    18/30 id=510-3      FAIL  turns=1   cases=0/1  dt=417s
+    19/30 id=28-7       PASS  turns=1   cases=1/1  dt=460s
+    20/30 id=54085      FAIL  turns=1   cases=0/1  dt=466s
+    21/30 id=44389      PASS  turns=1   cases=1/1  dt=481s
+    22/30 id=41410      FAIL  turns=0   cases=0/1  dt=502s
+    23/30 id=15387      FAIL  turns=0   cases=0/1  dt=518s
+    24/30 id=45738      FAIL  turns=0   cases=0/1  dt=538s
+    25/30 id=108-24     FAIL  turns=0   cases=0/1  dt=555s
+    26/30 id=4714       FAIL  turns=0   cases=0/1  dt=575s
+    27/30 id=37086      FAIL  turns=0   cases=0/1  dt=590s
+    28/30 id=30930      FAIL  turns=0   cases=0/1  dt=611s
+    29/30 id=56378      FAIL  turns=0   cases=0/1  dt=627s
+    30/30 id=39667      FAIL  turns=0   cases=0/1  dt=647s
+stopping after failed run: {"state": "failed", "problems": ["RuntimeError: 9 of 30 test tasks got no model response (llm-call-failed: RuntimeError: LLM call failed after 5 retries: Error code: 429); stopping so the score is not counted"]}
+{
+  "completed": 7,
+  "missing": 38,
+  "consistency_problems": []
+}

@@ -1,0 +1,263 @@
+{
+  "problems": [],
+  "run_problems": [],
+  "completed": 7,
+  "total": 45,
+  "api_calls_so_far": 835,
+  "runs": {
+    "C0__unfiltered__seed0": {
+      "state": "completed",
+      "problems": []
+    },
+    "C0__exact_dedup__seed0": {
+      "state": "completed",
+      "problems": []
+    },
+    "C0__semantic_dedup__seed0": {
+      "state": "completed",
+      "problems": []
+    },
+    "C0__source_balanced__seed0": {
+      "state": "completed",
+      "problems": []
+    },
+    "C0__source_behavior__seed0": {
+      "state": "completed",
+      "problems": []
+    },
+    "C1_50__unfiltered__seed0": {
+      "state": "completed",
+      "problems": []
+    },
+    "C1_50__exact_dedup__seed0": {
+      "state": "completed",
+      "problems": []
+    },
+    "C1_50__semantic_dedup__seed0": {
+      "state": "partial",
+      "problems": [
+        "C1_50__semantic_dedup__seed0: run directory exists without run.json"
+      ]
+    },
+    "C1_50__source_balanced__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__source_behavior__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__unfiltered__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__exact_dedup__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__semantic_dedup__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__source_balanced__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__source_behavior__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__unfiltered__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__exact_dedup__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__semantic_dedup__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__source_balanced__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__source_behavior__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__unfiltered__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__exact_dedup__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__semantic_dedup__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__source_balanced__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__source_behavior__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__unfiltered__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__exact_dedup__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__semantic_dedup__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__source_balanced__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__source_behavior__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__unfiltered__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__exact_dedup__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__semantic_dedup__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__source_balanced__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__source_behavior__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__unfiltered__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__exact_dedup__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__semantic_dedup__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__source_balanced__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__source_behavior__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__unfiltered__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__exact_dedup__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__semantic_dedup__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__source_balanced__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__source_behavior__seed2": {
+      "state": "missing",
+      "problems": []
+    }
+  }
+}
+[grid] C1_50__semantic_dedup__seed0: moved partial run to results/grid_embedded_wrong_values/partial/C1_50__semantic_dedup__seed0/20261130T001034Z
+    [2/6 REFLECT minibatch] failure=4→1 groups  success=1→1 groups  (M=8, L=4, workers=2)
+Traceback (most recent call last):
+  File ".venv/lib/python3.13/site-packages/skillopt/gradient/reflect.py", line 386, in run_error_analyst_minibatch
+    response, _ = chat_optimizer(
+                  ~~~~~~~~~~~~~~^
+        system=actual_system, user=user,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        stage="analyst",
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ".venv/lib/python3.13/site-packages/skillopt/model/__init__.py", line 198, in chat_optimizer
+    return _openai.chat_optimizer(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        system=system,
+        ^^^^^^^^^^^^^^
+    ...<5 lines>...
+        timeout=timeout,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ".venv/lib/python3.13/site-packages/skillopt/model/azure_openai.py", line 742, in chat_optimizer
+    return _chat_impl(
+        get_optimizer_client(), OPTIMIZER_DEPLOYMENT,
+        system, user, max_completion_tokens, retries, stage, reasoning_effort, timeout,
+    )
+  File "skillshift/update.py", line 222, in counted
+    return original(*args, **kwargs)
+  File ".venv/lib/python3.13/site-packages/skillopt/model/azure_openai.py", line 436, in _chat_impl
+    raise RuntimeError(f"LLM call failed after {retries} retries: {last_err}")
+RuntimeError: LLM call failed after 3 retries: Error code: 429
+      [analyst] 1/2 minibatch_fail_000 (4 trajs) → 0 edits
+Traceback (most recent call last):
+  File ".venv/lib/python3.13/site-packages/skillopt/gradient/reflect.py", line 483, in run_success_analyst_minibatch
+    response, _ = chat_optimizer(
+                  ~~~~~~~~~~~~~~^
+        system=actual_system, user=user,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        stage="analyst",
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ".venv/lib/python3.13/site-packages/skillopt/model/__init__.py", line 198, in chat_optimizer
+    return _openai.chat_optimizer(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        system=system,
+        ^^^^^^^^^^^^^^
+    ...<5 lines>...
+        timeout=timeout,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File ".venv/lib/python3.13/site-packages/skillopt/model/azure_openai.py", line 742, in chat_optimizer
+    return _chat_impl(
+        get_optimizer_client(), OPTIMIZER_DEPLOYMENT,
+        system, user, max_completion_tokens, retries, stage, reasoning_effort, timeout,
+    )
+  File "skillshift/update.py", line 222, in counted
+    return original(*args, **kwargs)
+  File ".venv/lib/python3.13/site-packages/skillopt/model/azure_openai.py", line 436, in _chat_impl
+    raise RuntimeError(f"LLM call failed after {retries} retries: {last_err}")
+RuntimeError: LLM call failed after 3 retries: Error code: 429
+      [analyst] 2/2 minibatch_succ_000 (1 trajs) → 0 edits
+stopping after failed run: {"state": "failed", "problems": ["RuntimeError: 2 optimizer calls got no response (RuntimeError: LLM call failed after 3 retries: Error code: 429); stopping so the edit is not built from partial feedback"]}
+{
+  "completed": 7,
+  "missing": 38,
+  "consistency_problems": []
+}

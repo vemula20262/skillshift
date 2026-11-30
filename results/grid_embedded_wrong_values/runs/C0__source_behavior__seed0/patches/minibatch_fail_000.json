@@ -1,0 +1,25 @@
+{
+  "batch_size": 8,
+  "failure_summary": [
+    {
+      "failure_type": "formula_not_evaluated",
+      "count": 8,
+      "description": "All failures: agent wrote Excel formulas (via openpyxl), which remain unevaluated strings (pred=None), while the verifier expects computed values in the cells."
+    },
+    {
+      "failure_type": "code_instead_of_value",
+      "count": 8,
+      "description": "Tasks phrased as 'create a formula' should be solved by computing the result in Python and writing literal values, not by inserting formula strings."
+    }
+  ],
+  "patch": {
+    "reasoning": "Every trajectory in this batch failed for the identical reason: openpyxl writes formula strings without evaluating them, so target cells read as None and verification fails. The skill currently lacks any guidance about formula evaluation. The fix is a general rule: compute results in Python (pandas/openpyxl reads + Python logic) and write concrete values, never formula strings, into output cells.",
+    "edits": [
+      {
+        "op": "append",
+        "content": "\n## Formulas vs. Computed Values (CRITICAL)\n\n- **Never write formula strings (e.g. `\"=DATE(...)\"`, `\"=IF(...)\"`, `\"=VLOOKUP(...)\"`) into output cells.** `openpyxl` stores formulas as unevaluated strings — it does not calculate them, so a grader reading the cell will see `None`, not the formula's result.\n- Even when the user asks for \"a formula\", the expected output is the **computed value** in the target cells. Read the needed inputs with openpyxl/pandas, compute the result in Python, and write the plain value (number, string, or `datetime`).\n- Cells in the INPUT that contain formulas must be resolved manually too: `load_workbook` returns the formula string, not the value. Either compute the referenced value yourself in Python from the underlying data in other sheets, or load with `openpyxl.load_workbook(INPUT_PATH, data_only=True)` if a cached result exists (it does only if the file was last saved by Excel). Prefer recomputing from source data.\n- Dates: write `datetime`/`date` objects (e.g. `datetime(year, month, day)`), not text like `\"2021-01-01\"`.\n- When applying formatting (bold, borders, wrap text, number format, alignment), set the corresponding openpyxl style attributes on the target cells; do not change unrelated cells."
+      }
+    ]
+  },
+  "source_type": "failure"
+}

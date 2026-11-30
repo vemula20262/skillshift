@@ -1,0 +1,25 @@
+{
+  "batch_size": 3,
+  "success_patterns": [
+    "Value substitution done via a dict mapping and .get(key, original) fallback instead of chained if/else.",
+    "Cross-sheet tasks: build an in-memory lookup (site/name -> values) from the data sheet, then match target-sheet keys with str().strip() normalization.",
+    "When writing into a column/range that may contain stale values, clear existing cells first, then write results sequentially from the expected answer position.",
+    "Write dates/datetimes back as datetime.datetime objects (convert date to datetime) so the checker's value comparison succeeds."
+  ],
+  "patch": {
+    "reasoning": "All three trajectories succeeded using patterns not yet encoded: dict-based mapping with fallback, cross-sheet lookup construction with string normalization, clearing the destination range before writing, and normalizing date values to datetime on write. These generalize to most cell/sheet-level manipulation tasks.",
+    "edits": [
+      {
+        "op": "append",
+        "target": "",
+        "content": "\n---\n\n## Recurring Patterns\n\n### Value Mapping / Replacement\nUse a dict and a fallback instead of if/else chains:\n\n```python\nmapping = {'OLD VALUE': 'NEW', ...}\nnew = mapping.get(old_value, old_value)  # unmatched values pass through\n```\n\n### Cross-Sheet Lookups\nWhen data from one sheet must be placed into another (e.g., fill a summary sheet from a data sheet):\n1. Build an in-memory dict: key (e.g., site/name) -> values.\n2. Normalize keys with `str(value).strip()` on both sides before matching.\n3. Skip header/non-data rows when building the lookup (check for known header text or non-numeric values).\n4. Match keys in the target sheet by scanning nearby cells if the key's location isn't fixed.\n\n### Writing Into an Existing Range\nIf the destination cells may already contain stale values, clear them first, then write results starting at the expected position:\n\n```python\nfor row in ws.iter_rows(min_row=2, min_col=3, max_col=3):\n    for cell in row:\n        cell.value = None\n```\n\n### Dates\n- Read dates with `isinstance(v, (datetime.date, datetime.datetime))`.\n- When writing dates back, use `datetime.datetime(y, m, d)` (not `date`) so comparisons against existing cell values succeed.\n"
+      },
+      {
+        "op": "insert_after",
+        "target": "4. **Confirm** the target cells/range contain the expected values.",
+        "content": "\nPay attention to the *expected answer position* given in the instruction (e.g., `'SHEET'!A1:D6`): write results starting at that location and respect any exact sheet name, including typos (e.g., `OUPUT`), verbatim."
+      }
+    ]
+  },
+  "source_type": "success"
+}

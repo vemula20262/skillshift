@@ -1,0 +1,19 @@
+{
+  "batch_size": 3,
+  "success_patterns": [
+    "When deleting rows conditionally, first collect matching row indices, then delete them in reverse order to avoid index shifting.",
+    "For style tasks (remove colors/borders, re-apply borders), use openpyxl.styles Border/PatternFill; set PatternFill(fill_type=None) and Border() to clear, and construct a full thin Border to apply. Preserve all other style attributes untouched.",
+    "Locate header columns by scanning cells for known header labels (e.g., 'Mat Doc', 'Remark') instead of hardcoding column letters, then process from header_row + 1 to ws.max_row.",
+    "When parsing numbers embedded in text (currency strings), strip spaces/non-breaking spaces and resolve comma vs dot decimal separators by comparing positions of the last ',' and last '.'."
+  ],
+  "patch": {
+    "reasoning": "All three successes share patterns not covered by the current skill: reverse-order row deletion, targeted style clearing/reapplying with openpyxl.styles, header-label-based column detection, and robust number parsing from text. These generalize to many spreadsheet tasks.",
+    "edits": [
+      {
+        "op": "append",
+        "content": "\n---\n\n## Conditional Row Deletion\nNever delete rows while iterating forward. Collect matching row indices first, then delete in reverse order so earlier indices remain valid:\n\n```python\nrows_to_delete = [r for r in range(start_row, ws.max_row + 1)\n                  if matches(ws.cell(row=r, column=col).value)]\nfor r in reversed(rows_to_delete):\n    ws.delete_rows(r)\n```\n\n---\n\n## Locating Headers and Data Ranges\nDo not hardcode column letters or header rows. Scan the sheet for known header labels to find the header row and column indices, then process from `header_row + 1` to `ws.max_row`:\n\n```python\nfor row in ws.iter_rows():\n    for cell in row:\n        if cell.value == \"Mat Doc\":\n            mat_col, header_row = cell.column, cell.row\n```\n\n---\n\n## Clearing / Reapplying Formatting\nUse `openpyxl.styles` to modify styles in place; other attributes (fonts, number formats) are preserved when you only assign `fill` or `border`:\n\n```python\nfrom openpyxl.styles import Border, Side\n\n# Clear all fills and borders\ncell.fill = openpyxl.styles.PatternFill(fill_type=None)\ncell.border = Border()\n\n# Apply thin borders to all sides\nthin = Side(style=\"thin\")\ncell.border = Border(left=thin, right=thin, top=thin, bottom=thin)\n```\n\nSkip empty cells (`cell.value is None` or blank strings) when re-applying borders to populated cells only.\n\n---\n\n## Extracting Numbers from Text (currency strings, etc.)\n\n```python\nimport re\n\ndef extract_number(text):\n    s = str(text).strip()\n    m = re.search(r'-?\\d[\\d\\s.,]*\\d|-?\\d', s)\n    if not m:\n        return None\n    num = m.group(0).replace(\" \", \"\").replace(\"\\u00a0\", \"\")\n    if \",\" in num and \".\" in num:\n        if num.rfind(\",\") > num.rfind(\".\"):\n            num = num.replace(\".\", \"\").replace(\",\", \".\")  # comma is decimal\n        else:\n            num = num.replace(\",\", \"\")                     # dot is decimal\n    elif \",\" in num:\n        num = num.replace(\",\", \".\")\n    try:\n        return float(num)\n    except ValueError:\n        return None\n```\n\nThis handles thousand separators, both decimal conventions, leading/trailing currency symbols, and negative values."
+      }
+    ]
+  },
+  "source_type": "success"
+}

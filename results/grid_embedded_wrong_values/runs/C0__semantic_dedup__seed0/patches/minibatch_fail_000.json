@@ -1,0 +1,25 @@
+{
+  "batch_size": 4,
+  "failure_summary": [
+    {
+      "failure_type": "formula_not_evaluated",
+      "count": 3,
+      "description": "Agents wrote formula strings (e.g. =DATE(...), =SUMIFS(...)) into cells; openpyxl does not evaluate formulas, so the evaluator reading cell values got None and failed."
+    },
+    {
+      "failure_type": "runtime_type_error",
+      "count": 1,
+      "description": "Lookup dict keyed by values of mixed types caused a TypeError when a string title was used as an index (data_rows[title - 1])."
+    }
+  ],
+  "patch": {
+    "reasoning": "Three of four failures share one root cause: openpyxl stores formula strings verbatim and never computes them, so any cell whose cached value the grader reads is None. The skill must instruct agents to write computed values (not formulas) when the output must contain concrete results. The fourth failure is a simple typing bug pattern (using a dict keyed lookup value as an index) that a defensive-coding note addresses.",
+    "edits": [
+      {
+        "op": "append",
+        "content": "\n## Critical: Do NOT rely on Excel formulas for output values\n\n`openpyxl` writes formula strings verbatim and **never evaluates them**. There is no\ncalculation engine, so a cell containing `\"=DATE(C2,B2,A2)\"` reads back as the string\nor as `None` via `data_only=True` (no cached value exists for a formula you wrote).\nIf the task expects the target cells to contain concrete values (dates, numbers,\ncounts, lookup results), compute them in Python and write the resulting **values**:\n\n```python\nfrom datetime import datetime\nws.cell(row=r, column=10).value = datetime(y, m, d)   # not \"=DATE(...)\"\n```\n\nGuidelines:\n- Lookup/aggregation requests (INDEX/MATCH, SUMIFS, COUNTIFS-style): implement the\n  logic in Python and write the computed result to each cell.\n- Match the expected data type: dates as `datetime` objects, numbers as `int`/`float`\n  (not strings).\n- When comparing values across sheets, be careful with types: a month stored as `12`\n  vs `\"12\"` will not match; coerce consistently before comparing.\n- If the instruction specifically demands a *formula* be preserved for Excel use,\n  you may write the formula string, but only when the expected evaluation output is\n  not graded from cell values. When in doubt, write the computed value.\n\n## Defensive coding for lookups\n\nNever use a looked-up value as a numeric index (e.g. `rows[title - 1]`). Keep a\nmapping from key to row index and use `.get()` with a None check:\n\n```python\ntitle_row = {ws.cell(row=r, column=2).value: r for r in data_rows}\nrow = title_row.get(title)\nif row is None:\n    continue\n```\n"
+      }
+    ]
+  },
+  "source_type": "failure"
+}

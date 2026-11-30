@@ -1,0 +1,29 @@
+{
+  "batch_size": 8,
+  "failure_summary": [
+    {
+      "failure_type": "formula_not_evaluated",
+      "count": 7,
+      "description": "Agents wrote Excel formula strings into target cells (VLOOKUP, INDEX/MATCH, SUMPRODUCT, IF), but openpyxl does not evaluate formulas, so verified cells read None instead of the expected computed values."
+    },
+    {
+      "failure_type": "string_value_not_parsed",
+      "count": 1,
+      "description": "Cells containing ISO-8601-style datetime strings were left as strings instead of being converted to real datetime objects, failing value comparison."
+    }
+  ],
+  "patch": {
+    "reasoning": "The dominant failure (7/8) is agents translating the requested Excel logic into formula strings placed via openpyxl. Since the workbook is never opened/recalculated by Excel, those formulas have no cached values and the evaluator sees None. The skill must explicitly instruct agents to compute the result in Python and write literal values, reserving formulas only when the instruction explicitly demands a formula be stored. A secondary pattern is leaving parseable date strings unconverted. Two appended sections plus a template note address both.",
+    "edits": [
+      {
+        "op": "append",
+        "content": "\n## Formulas vs. Values — CRITICAL\n\n`openpyxl` writes formula strings but **never evaluates them**. A cell set to `'=VLOOKUP(...)'`, `'=INDEX(...)'`, `'=SUMPRODUCT(...)'`, etc. will read back as `None` (no cached value) and will fail any value-based verification.\n\n- **Default rule**: implement the requested logic in Python (lookups, aggregations, string extraction, MAX+1, conditional logic) and write the **computed literal value** into the target cell.\n- Only write a formula string if the instruction explicitly requires the cell to *contain a formula* rather than the result.\n- Example: to fill a lookup column, read the source range with Python, build a dict, and write the matched value — do not write `=VLOOKUP(...)`.\n- When reading cells that already contain formulas, use `openpyxl.load_workbook(INPUT_PATH, data_only=True)` to get cached values (a second workbook with default `data_only=False` may be needed to preserve existing formulas when saving)."
+      },
+      {
+        "op": "append",
+        "content": "\n## Data Typing and Cleaning\n\n- Cells may hold values as strings even when they look like dates/numbers (e.g. `'2021-01-18T20:57:45.962Z'`, `'2021-04-21 00:00:00'`). When the instruction says to convert/normalize such cells, parse them with `datetime.fromisoformat` (or explicit `strptime` after stripping variable-length suffixes) and write a real `datetime`/`date` object, plus the requested `number_format`.\n- When removing the time component, write `datetime(y, m, d)` (midnight datetime) or a `date` as appropriate; verify against how existing correctly-formatted cells in the same column are typed.\n- Match the existing number format of a correct reference cell (e.g. A2's format) when instructed to \"adhere to the existing format\".\n- When deleting/inserting rows, recompute target positions after each shift and double-check that blank-row detection considers *all* columns a row spans."
+      }
+    ]
+  },
+  "source_type": "failure"
+}

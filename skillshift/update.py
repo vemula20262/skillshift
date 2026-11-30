@@ -112,8 +112,13 @@ def _eval_settings_hash(cfg: dict) -> str:
     return _config.config_hash(relevant)
 
 
-def evaluate_skill(cfg: dict, skill: str, items: list[dict], cache_root: Path, split: str) -> list[dict]:
-    """Run the executor on every item with this skill. Results are cached on disk."""
+def evaluate_skill(cfg: dict, skill: str, items: list[dict], cache_root: Path, split: str,
+                   workers: int | None = None) -> list[dict]:
+    """Run the executor on every item with this skill. Results are cached on disk.
+
+    workers overrides the executor's concurrent API workers for this batch only. It is not part of
+    the config, so it does not change the cache key or config hash: scores do not depend on it.
+    """
     from skillopt.envs.spreadsheetbench.rollout import run_spreadsheet_batch_codegen
 
     out_dir = cache_root / _eval_settings_hash(cfg) / split / sha256_text(skill)[:16]
@@ -128,7 +133,7 @@ def evaluate_skill(cfg: dict, skill: str, items: list[dict], cache_root: Path, s
         mode=ex["mode"],
         max_turns=ex["max_turns"],
         max_completion_tokens=ex["max_completion_tokens"],
-        max_api_workers=ex["workers"],
+        max_api_workers=workers or ex["workers"],
         task_timeout=ex["exec_timeout"],
     )
     # The batch runner resumes from results.jsonl but leaves writing it to the caller.
@@ -278,8 +283,12 @@ def run_update(
     seed: int | None = None,
     val_ids: list[str] | None = None,
     test_ids: list[str] | None = None,
+    eval_workers: int | None = None,
 ) -> dict:
-    """Run one update and return the run log. val_ids/test_ids restrict splits for pilots."""
+    """Run one update and return the run log. val_ids/test_ids restrict splits for pilots.
+
+    eval_workers overrides concurrency for validation/test scoring only (see evaluate_skill).
+    """
     from skillopt import model as sk_model
 
     seed = cfg["seed"] if seed is None else seed
@@ -333,10 +342,10 @@ def run_update(
     tasks = load_tasks(cfg)
     cache_root = out_root / "eval_cache"
     val_items = task_items(tasks, "val", val_ids)
-    parent_val = per_task_hard(evaluate_skill(cfg, parent, val_items, cache_root, "val"))
+    parent_val = per_task_hard(evaluate_skill(cfg, parent, val_items, cache_root, "val", eval_workers))
     margin = cfg["gate"]["margin_tasks"]
     if edited:
-        child_val = per_task_hard(evaluate_skill(cfg, child, val_items, cache_root, "val"))
+        child_val = per_task_hard(evaluate_skill(cfg, child, val_items, cache_root, "val", eval_workers))
         decision = decide(parent_val, child_val, margin)
     else:
         decision = no_edit_decision(parent_val, margin)
@@ -346,8 +355,8 @@ def run_update(
     sealed = None
     if edited and (policy == "all" or (policy == "accepted" and decision.accepted)):
         test_items = task_items(tasks, "test", test_ids)
-        parent_test = per_task_hard(evaluate_skill(cfg, parent, test_items, cache_root, "test"))
-        child_test = per_task_hard(evaluate_skill(cfg, child, test_items, cache_root, "test"))
+        parent_test = per_task_hard(evaluate_skill(cfg, parent, test_items, cache_root, "test", eval_workers))
+        child_test = per_task_hard(evaluate_skill(cfg, child, test_items, cache_root, "test", eval_workers))
         sealed = {"run_id": run_id, "parent": parent_test, "child": child_test}
         sealed_dir = out_root / "sealed"
         sealed_dir.mkdir(parents=True, exist_ok=True)
@@ -381,6 +390,8 @@ def run_update(
         # Per-task validation results (1 = solved), for paired comparisons across runs.
         "val_per_task": {"parent": parent_val, "child": child_val if edited else parent_val},
         "api_usage": sk_model.get_token_summary(),
+        # Execution metadata only; not part of the config hash or score cache key.
+        "execution": {"eval_workers": eval_workers or cfg["executor"]["workers"]},
     }
     _write_json(run_dir / "run.json", log)
     return log

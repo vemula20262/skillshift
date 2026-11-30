@@ -1,0 +1,35 @@
+{
+  "batch_size": 2,
+  "success_patterns": [
+    "When instructions reference Excel formulas or VBA (e.g., VLOOKUP, dynamic named ranges, macros), reimplement the logic in Python within the script rather than writing VBA or formula code.",
+    "Locate header columns dynamically by scanning row 1 for header text instead of hardcoding column letters.",
+    "For lookup/categorization tasks, build an in-memory lookup from the workbook, then match with a fallback cascade (exact → prefix → substring), normalizing case and whitespace.",
+    "When rewriting rows (e.g., after sorting), read all rows into memory, then write back row by row, handling None values safely in sort keys."
+  ],
+  "patch": {
+    "reasoning": "Both trajectories succeeded by translating VBA/formula-centric user requests into pure Python logic, locating columns via headers dynamically, and using robust lookup/sort patterns not covered in the current skill.",
+    "edits": [
+      {
+        "op": "append",
+        "target": "",
+        "content": "\n---\n\n## Handling VBA / Formula Requests\n\nInstructions may ask for VBA macros or Excel formulas (VLOOKUP, INDEX/MATCH, dynamic named ranges, etc.). Since the deliverable is a Python script operating on the workbook, **reimplement the equivalent logic in Python**: e.g., replace a VLOOKUP with a dict/list lookup built from the workbook's own lookup table, and replace macro-based sorting with Python sorting. Do not emit VBA code or cell formulas unless the instruction explicitly asks for them to be written into cells.\n"
+      },
+      {
+        "op": "append",
+        "target": "",
+        "content": "\n---\n\n## Dynamic Column Detection\n\nFind columns by header text rather than hardcoded letters:\n\n```python\nheaders = {ws.cell(row=1, column=c).value: c\n           for c in range(1, ws.max_column + 1)\n           if ws.cell(row=1, column=c).value is not None}\ncol = headers[\"Task\"]\n```\n"
+      },
+      {
+        "op": "append",
+        "target": "",
+        "content": "\n---\n\n## Fuzzy Lookup / Categorization Pattern\n\nWhen mapping values to categories via a lookup table inside the workbook, normalize inputs (`.strip().lower()`) and apply a fallback cascade: exact match → prefix match → substring match. Leave the cell untouched when no match is found.\n"
+      },
+      {
+        "op": "append",
+        "target": "",
+        "content": "\n---\n\n## Row Rewriting (Sorting / Reordering)\n\nTo sort or reorder rows: read all data rows into a list of value-lists, sort with a key that handles `None` safely (e.g., `key=lambda r: (r[i] is None, r[i])`), then write values back cell by cell starting after the header row.\n"
+      }
+    ]
+  },
+  "source_type": "success"
+}

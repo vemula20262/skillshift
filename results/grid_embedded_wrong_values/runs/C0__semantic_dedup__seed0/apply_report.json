@@ -1,0 +1,16 @@
+[
+  {
+    "op": "append",
+    "target": "",
+    "content_preview": "## Critical: Do NOT rely on Excel formulas for output values\n\n`openpyxl` writes formula strings verbatim and **never evaluates them**. There is no\ncalculation engine, so a cell containing `\"=DATE(C2,B",
+    "status": "applied_append",
+    "index": 1
+  },
+  {
+    "op": "append",
+    "target": "",
+    "content_preview": "## Conditional Row Deletion\n\nWhen deleting rows that match a condition (e.g., a cell contains text), collect the matching row indices first, then delete them in **reverse order** so indices don't shif",
+    "status": "applied_append",
+    "index": 2
+  }
+]

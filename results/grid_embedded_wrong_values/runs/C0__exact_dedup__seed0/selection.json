@@ -1,0 +1,110 @@
+[
+  {
+    "occurrence_id": "C0:original:33",
+    "record_id": "dev_original-49333",
+    "task_id": "49333",
+    "source_family": "observed-49333",
+    "outcome": "failure",
+    "weight": 1.0,
+    "token_count": 2549
+  },
+  {
+    "occurrence_id": "C0:original:11",
+    "record_id": "dev_original-36191",
+    "task_id": "36191",
+    "source_family": "observed-36191",
+    "outcome": "failure",
+    "weight": 1.0,
+    "token_count": 1200
+  },
+  {
+    "occurrence_id": "C0:original:38",
+    "record_id": "dev_original-52216",
+    "task_id": "52216",
+    "source_family": "observed-52216",
+    "outcome": "failure",
+    "weight": 1.0,
+    "token_count": 2863
+  },
+  {
+    "occurrence_id": "C0:original:3",
+    "record_id": "dev_original-262-17",
+    "task_id": "262-17",
+    "source_family": "observed-262-17",
+    "outcome": "success",
+    "weight": 1.0,
+    "token_count": 2963
+  },
+  {
+    "occurrence_id": "C0:original:14",
+    "record_id": "dev_original-374-31",
+    "task_id": "374-31",
+    "source_family": "observed-374-31",
+    "outcome": "failure",
+    "weight": 1.0,
+    "token_count": 1354
+  },
+  {
+    "occurrence_id": "C0:original:43",
+    "record_id": "dev_original-54144",
+    "task_id": "54144",
+    "source_family": "observed-54144",
+    "outcome": "failure",
+    "weight": 1.0,
+    "token_count": 1548
+  },
+  {
+    "occurrence_id": "C0:original:30",
+    "record_id": "dev_original-48982",
+    "task_id": "48982",
+    "source_family": "observed-48982",
+    "outcome": "failure",
+    "weight": 1.0,
+    "token_count": 1135
+  },
+  {
+    "occurrence_id": "C0:original:16",
+    "record_id": "dev_original-38985",
+    "task_id": "38985",
+    "source_family": "observed-38985",
+    "outcome": "failure",
+    "weight": 1.0,
+    "token_count": 2040
+  },
+  {
+    "occurrence_id": "C0:original:40",
+    "record_id": "dev_original-524-31",
+    "task_id": "524-31",
+    "source_family": "observed-524-31",
+    "outcome": "success",
+    "weight": 1.0,
+    "token_count": 2444
+  },
+  {
+    "occurrence_id": "C0:original:19",
+    "record_id": "dev_original-416-15",
+    "task_id": "416-15",
+    "source_family": "observed-416-15",
+    "outcome": "failure",
+    "weight": 1.0,
+    "token_count": 1714
+  },
+  {
+    "occurrence_id": "C0:original:47",
+    "record_id": "dev_original-56599",
+    "task_id": "56599",
+    "source_family": "observed-56599",
+    "outcome": "failure",
+    "weight": 1.0,
+    "token_count": 1359
+  },
+  {
+    "occurrence_id": "C0:original:49",
+    "record_id": "dev_original-57558",
+    "task_id": "57558",
+    "source_family": "observed-57558",
+    "outcome": "failure",
+    "weight": 1.0,
+    "token_count": 1828
+  }
+]

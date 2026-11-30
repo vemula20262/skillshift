@@ -1,0 +1,30 @@
+[
+  {
+    "op": "insert_after",
+    "target": "## Output Requirements",
+    "content_preview": "### Formulas vs. computed values\n- openpyxl **does not evaluate formulas**. A cell set to a formula string (e.g. `\"=IF(...)\"`) will read back as `None` or a stale cached value until opened in Excel.\n-",
+    "status": "applied_insert_after",
+    "index": 1
+  },
+  {
+    "op": "insert_after",
+    "target": "## Output Requirements",
+    "content_preview": "## Value Mapping & Lookup Patterns\n\n- For value replacement (e.g., full names → codes), build a plain `dict` mapping and use `mapping.get(value, value)` so unmatched values pass through unchanged.\n- F",
+    "status": "applied_insert_after",
+    "index": 2
+  },
+  {
+    "op": "insert_after",
+    "target": "4. **Confirm** the target cells/range contain the expected values.",
+    "content_preview": "- Before finalizing, sanity-check that the transformation rule actually fires on every cell it should: after running, re-read the output and assert no cell in the target range still matches the origin",
+    "status": "applied_insert_after",
+    "index": 3
+  },
+  {
+    "op": "append",
+    "target": "",
+    "content_preview": "---\n\n## Pre-Save Checklist\n1. Every target cell contains a **computed literal value**, not an unevaluated formula string.\n2. Cells that should stay empty are `None` — no `0` or placeholder written.\n3.",
+    "status": "applied_append",
+    "index": 4
+  }
+]

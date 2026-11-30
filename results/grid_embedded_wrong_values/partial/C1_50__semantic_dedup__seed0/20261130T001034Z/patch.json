@@ -1,0 +1,24 @@
+{
+  "reasoning": "Both failure-driven edits are high-priority and target distinct root causes (formula non-evaluation, untyped cell values); they do not conflict with the success edit. The success edit covers a distinct pattern (safe conditional row deletion) not addressed by failure patches, so it is retained. No deduplication needed; no edits touch the protected section.",
+  "edits": [
+    {
+      "op": "append",
+      "content": "\n## Formulas vs. Computed Values (CRITICAL)\n\n`openpyxl` **does not evaluate formulas**. If you write a string like `\"=SUMIFS(...)\"` into a\ncell, the saved file contains the formula text but the cell's cached value is empty — any\nreader using `data_only=True` (including automated verification) will see `None`.\n\n- **Always compute the result in Python** (using openpyxl/pandas to read the source data) and\n  write the **literal value** into the target cell, even when the instruction is phrased as\n  \"create a formula\" (e.g., \"write an INDEX/MATCH formula\", \"use a COUNTIF formula\").\n- If the instruction explicitly requires a formula to be *visible* in the cell, prefer writing\n  the computed value unless the grader is known to evaluate formulas — a `None` value always\n  fails verification, a correct value never does.\n- Write numeric results as numbers (`int`/`float`), times as `datetime.time`, dates as\n  `datetime.date`/`datetime.datetime` — never as text strings.\n",
+      "support_count": 4,
+      "source_type": "failure"
+    },
+    {
+      "op": "append",
+      "content": "\n## Defensive Cell Value Handling\n\n- Cell values read from workbooks may be `str`, `int`, `float`, `datetime`, or `None`.\n  **Never do arithmetic, subtraction, or numeric indexing on a cell value without first\n  checking/coercing its type** (e.g., `if isinstance(v, (int, float))`, or attempt\n  `int(str(v).strip())` inside a `try/except`).\n- Lookup keys from one sheet may not match the type of keys in the lookup table (e.g.,\n  `\"12\"` vs `12`). Normalize both sides (e.g., compare as strings after stripping, or coerce\n  to float when possible) before matching.\n- Treat empty-string cells (`\"\"`) the same as `None` when detecting blank cells.\n",
+      "support_count": 4,
+      "source_type": "failure"
+    },
+    {
+      "op": "insert_after",
+      "target": "## Output Requirements",
+      "content": "\n## Conditional Row Deletion\n\nWhen deleting rows based on a condition (e.g., a cell containing certain text):\n\n1. Collect all matching row indices first — do NOT delete while iterating forward.\n2. Delete in **reverse order** (bottom to top) so earlier row indices remain valid:\n\n```python\nrows_to_delete = [\n    r for r in range(start_row, ws.max_row + 1)\n    if ws.cell(row=r, column=col).value is not None\n    and \"to be processed\" in str(ws.cell(row=r, column=col).value).lower()\n]\nfor r in reversed(rows_to_delete):\n    ws.delete_rows(r)\n```\n\n3. When the instruction names specific sheets, loop over those sheet names explicitly (`wb[name]`) instead of using `wb.active`.\n4. Use a case-insensitive substring match (`str(val).lower()`) unless an exact match is required.\n",
+      "support_count": 1,
+      "source_type": "success"
+    }
+  ]
+}

@@ -173,7 +173,7 @@ def is_grid_event(row: dict) -> bool:
 
 def run_one(cfg: dict, *, seed: int, pool: str, selector: str, pool_path: Path, attempts_root: Path,
             out_root: Path, ledger: Ledger, val_ids: list[str], retry_partial: bool = False,
-            run_update=None, log=print) -> dict:
+            run_update=None, log=print, eval_workers: int | None = None) -> dict:
     """Run one combination unless it is already complete; record its usage in the ledger."""
     if run_update is None:
         from skillshift.update import run_update
@@ -199,8 +199,9 @@ def run_one(cfg: dict, *, seed: int, pool: str, selector: str, pool_path: Path, 
     reset_usage()
     status, note, run_log = "failed", "", None
     try:
+        extra = {"eval_workers": eval_workers} if eval_workers is not None else {}
         run_log = run_update(cfg, pool_path=pool_path, selector_name=selector, attempts_root=attempts_root,
-                             out_root=out_root, seed=seed, val_ids=val_ids)
+                             out_root=out_root, seed=seed, val_ids=val_ids, **extra)
         status = "completed"
     except BaseException as exc:  # noqa: BLE001 - usage is recorded even on Ctrl-C
         status = "partial" if isinstance(exc, KeyboardInterrupt) else "failed"

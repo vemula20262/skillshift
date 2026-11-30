@@ -1,0 +1,25 @@
+{
+  "batch_size": 2,
+  "failure_summary": [
+    {
+      "failure_type": "exec-error",
+      "count": 1,
+      "description": "Script imported an unnecessary/non-existent helper (openpyxl.utils.datetime_to_W3C), causing ImportError; only core openpyxl/pandas APIs are needed."
+    },
+    {
+      "failure_type": "logic-error",
+      "count": 1,
+      "description": "When building a lookup for duplicate names, later rows overwrote earlier ones in a dict (or values were mis-grouped), so nth occurrence of a name got the wrong value; duplicate keys must be accumulated in row order and consumed sequentially."
+    }
+  ],
+  "patch": {
+    "reasoning": "Both failures stem from implementation habits not covered by the skill: adding speculative imports that break execution, and mishandling duplicate keys in lookup mappings. Adding a minimal-imports rule and a duplicate-key lookup recipe addresses both common patterns.",
+    "edits": [
+      {
+        "op": "append",
+        "content": "\n## Import Hygiene\n- Import only what you use. Never import unverified helpers (e.g. `openpyxl.utils.datetime_to_W3C` does not exist in openpyxl). Standard cells/dates work without extra imports: openpyxl returns `datetime` objects directly, and formulas are just strings.\n- Prefer plain `import openpyxl` (plus `pandas` if needed). If unsure whether a symbol exists in the installed version, don't import it.\n\n## Lookups With Duplicate Keys\nWhen building a name -> value mapping from a table whose key column contains duplicates, a plain dict assignment silently overwrites earlier rows. Instead, accumulate every occurrence in row order and consume them one at a time in the order the target rows appear:\n\n```python\nfrom collections import defaultdict\nlookup = defaultdict(list)\nfor r in <lookup table rows>:\n    lookup[key].append(value)\n\ncursor = defaultdict(int)\nfor r in <target rows>:\n    vals = lookup.get(key, [])\n    i = cursor[key]; cursor[key] += 1\n    out = vals[i] if i < len(vals) else None\n```\n\nAlso verify grouping boundaries carefully when table positions are inferred from labels — confirm which rows/columns actually hold keys vs. values before building the mapping.\n"
+      }
+    ]
+  },
+  "source_type": "failure"
+}

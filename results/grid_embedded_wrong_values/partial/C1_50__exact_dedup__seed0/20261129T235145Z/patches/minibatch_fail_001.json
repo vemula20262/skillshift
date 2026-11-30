@@ -1,0 +1,31 @@
+{
+  "batch_size": 2,
+  "failure_summary": [
+    {
+      "failure_type": "exec-error",
+      "count": 1,
+      "description": "Script imported a non-existent openpyxl API (datetime_to_W3C from openpyxl.utils), causing ImportError; stick to core openpyxl APIs."
+    },
+    {
+      "failure_type": "eval-mismatch",
+      "count": 1,
+      "description": "Lookup over duplicate keys collapsed values into a dict (later rows overwrote earlier ones), producing wrong transposed results for repeated names."
+    }
+  ],
+  "patch": {
+    "reasoning": "One failure came from using an undocumented openpyxl helper that doesn't exist in current versions; a guard against non-core imports fixes this class of error. The other came from building a name->value dict when lookup keys contain duplicates, silently overwriting entries; guidance on handling duplicate keys (accumulating lists / consuming values in occurrence order) and writing results positionally fixes this.",
+    "edits": [
+      {
+        "op": "append",
+        "target": "",
+        "content": "\n---\n\n## API Safety\n- Use only well-known, stable openpyxl APIs (`load_workbook`, `Workbook`, `ws[...]`, `ws.cell(...)`, `ws.iter_rows`, `ws.max_row`, `ws.max_column`, `wb.save`).\n- Never import internal/utility helpers (e.g., anything from `openpyxl.utils` beyond `column_index_from_string`/`get_column_letter`) — they vary across versions and may not exist. If a date must be written, write a `datetime.datetime` object or a string directly.\n- Before finalizing, mentally check every import exists in the public API of the installed openpyxl/pandas versions.\n"
+      },
+      {
+        "op": "append",
+        "target": "",
+        "content": "\n---\n\n## Lookup Tasks with Duplicate Keys\n- If the same key (name/ID) appears multiple times in either table, a simple `dict[key] = value` overwrites earlier entries. Instead, accumulate `dict[key] -> list of values` (in order of appearance) or store `list of (key, value)` pairs.\n- When filling results for duplicate keys, consume values from the accumulated list in order (e.g., the i-th occurrence of a key gets the i-th value), matching how the target expects repeated lookups to resolve.\n- Derive output positions from the layout (e.g., first empty column of the target row or a header) rather than hardcoding a column index.\n"
+      }
+    ]
+  },
+  "source_type": "failure"
+}

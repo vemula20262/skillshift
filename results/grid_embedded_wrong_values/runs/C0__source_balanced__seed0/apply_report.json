@@ -1,0 +1,30 @@
+[
+  {
+    "op": "append",
+    "target": "",
+    "content_preview": "## Critical: Write Values, Not Formulas\n\nThe verifier reads **computed cell values**, but `openpyxl` does NOT evaluate formulas. If you write `ws[\"H3\"] = \"=E3-F3\"`, reading `H3` back yields `None`, an",
+    "status": "applied_append",
+    "index": 1
+  },
+  {
+    "op": "append",
+    "target": "",
+    "content_preview": "## Robust Row Iteration & Data Inspection\n\n- **Inspect actual cell values first.** Before writing the transformation, print or sample the raw `repr()` of a few target cells to see the true data types ",
+    "status": "applied_append",
+    "index": 2
+  },
+  {
+    "op": "append",
+    "target": "",
+    "content_preview": "## Empty Cells vs. Placeholders\n\n- Do **not** write `0`, `\"\"`, or `\"-\"` into cells that the instruction implies should remain empty. If a target value doesn't exist (e.g., no overtime, no match), leav",
+    "status": "applied_append",
+    "index": 3
+  },
+  {
+    "op": "append",
+    "target": "",
+    "content_preview": "## Avoid Hallucinated APIs\n\nOnly use documented `openpyxl`/`pandas` APIs. Never import helpers you are unsure exist (e.g., `openpyxl.utils.datetime_to_W3C`). If you need date conversion, use the stand",
+    "status": "applied_append",
+    "index": 4
+  }
+]

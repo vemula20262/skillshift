@@ -1,0 +1,30 @@
+[
+  {
+    "op": "append",
+    "target": "",
+    "content_preview": "## Critical: Formulas Are Not Evaluated\n\n`openpyxl` **never computes formula results** — a cell written as `\"=VLOOKUP(...)\"` has no cached value and reads back as `None`. Graders typically check compu",
+    "status": "applied_append",
+    "index": 1
+  },
+  {
+    "op": "append",
+    "target": "",
+    "content_preview": "## Cleaning Datetime/ISO Strings\n\nWhen asked to strip time components from date cells that may contain ISO strings like `2021-01-18T20:57:45.962Z`:\n- Do **not** rely on fixed string lengths (ISO strin",
+    "status": "applied_append",
+    "index": 2
+  },
+  {
+    "op": "append",
+    "target": "",
+    "content_preview": "## Row Deletion and Output Alignment\n\nWhen deleting rows (e.g., removing blank rows above a header):\n- The grader compares final cell positions — after deleting rows, the \"Code\" header row must end up",
+    "status": "applied_append",
+    "index": 3
+  },
+  {
+    "op": "insert_after",
+    "target": "## Output Requirements",
+    "content_preview": "## Dynamic Column Location and Fuzzy Matching\n\n- Never hardcode column letters: find columns by scanning header rows and matching header text (case-insensitive, whitespace-stripped).\n- When matching c",
+    "status": "applied_insert_after",
+    "index": 4
+  }
+]

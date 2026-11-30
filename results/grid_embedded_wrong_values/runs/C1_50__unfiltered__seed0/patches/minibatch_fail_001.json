@@ -1,0 +1,20 @@
+{
+  "batch_size": 1,
+  "failure_summary": [
+    {
+      "failure_type": "output_format_mismatch",
+      "count": 1,
+      "description": "Agent wrote Excel formulas via openpyxl; openpyxl does not compute formula results, so cells read as None instead of the expected datetime.time values."
+    }
+  ],
+  "patch": {
+    "reasoning": "The single failure stems from populating target cells with formula strings. openpyxl writes formulas without cached values, so any consumer reading cell values (not evaluating formulas) sees None. When the instruction asks for values (dates/times/numbers), the script must compute results in Python and write literal values. Also note header times may be datetime.time objects and should be written back as time values, not text.",
+    "edits": [
+      {
+        "op": "append",
+        "content": "\n---\n\n## Writing Values, Not Formulas\n\n`openpyxl` does **not** evaluate formulas: a cell assigned `\"=SUM(...)\"` stores only the formula string with no cached result, so readers that inspect cell values will see `None`.\n\n- If the instruction asks for computed results (numbers, dates, times, text), compute them in Python and write **literal values**.\n- Only write formulas when the instruction explicitly requires a live formula in the cell.\n- When comparing or writing times, headers/cells may contain `datetime.time` or `datetime.datetime` objects — compare and write them as such, not as strings.\n- Example pattern for scanning a row of markers and deriving start/finish times from time-valued headers:\n\n```python\nfrom datetime import time, datetime, date\n\nmarks = []\nfor col in range(6, ws.max_column + 1):\n    v = ws.cell(row=r, column=col).value\n    if v == \"m\":\n        marks.append((col, ws.cell(row=1, column=col).value))  # header is the slot time\n\n# convert/compare header times via a helper, e.g. to_minutes(t)\n```\n"
+      }
+    ]
+  },
+  "source_type": "failure"
+}

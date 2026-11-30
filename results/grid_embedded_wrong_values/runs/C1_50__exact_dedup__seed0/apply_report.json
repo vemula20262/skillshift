@@ -1,0 +1,30 @@
+[
+  {
+    "op": "append",
+    "target": "",
+    "content_preview": "## Formulas vs. Values — CRITICAL\n\n`openpyxl` writes formula strings but **never evaluates them**. A cell set to `'=VLOOKUP(...)'`, `'=INDEX(...)'`, `'=SUMPRODUCT(...)'`, etc. will read back as `None`",
+    "status": "applied_append",
+    "index": 1
+  },
+  {
+    "op": "append",
+    "target": "",
+    "content_preview": "## Data Typing and Cleaning\n\n- Cells may hold values as strings even when they look like dates/numbers (e.g. `'2021-01-18T20:57:45.962Z'`, `'2021-04-21 00:00:00'`). When the instruction says to conver",
+    "status": "applied_append",
+    "index": 2
+  },
+  {
+    "op": "append",
+    "target": "",
+    "content_preview": "---\n\n## Dynamic Column Detection\n\nFind columns by header text rather than hardcoded letters:\n\n```python\nheaders = {ws.cell(row=1, column=c).value: c\n           for c in range(1, ws.max_column + 1)\n   ",
+    "status": "applied_append",
+    "index": 3
+  },
+  {
+    "op": "append",
+    "target": "",
+    "content_preview": "---\n\n## Row Rewriting (Sorting / Reordering)\n\nTo sort or reorder rows: read all data rows into a list of value-lists, sort with a key that handles `None` safely (e.g., `key=lambda r: (r[i] is None, r[",
+    "status": "applied_append",
+    "index": 4
+  }
+]

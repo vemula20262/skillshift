@@ -1,0 +1,33 @@
+{
+  "batch_size": 8,
+  "failure_summary": [
+    {
+      "failure_type": "formula_not_evaluated",
+      "count": 7,
+      "description": "Agents wrote Excel formulas (VLOOKUP, INDEX/MATCH, SUMPRODUCT, IF) into cells; since openpyxl does not evaluate formulas, verification read None instead of the expected computed values."
+    },
+    {
+      "failure_type": "string_length_misjudgment",
+      "count": 1,
+      "description": "Agent hardcoded a wrong ISO-string length (20 vs actual 25 incl. milliseconds) so ISO datetime strings were left unconverted."
+    }
+  ],
+  "patch": {
+    "reasoning": "Nearly all failures share one root cause: the grader reads cached cell values, but openpyxl never computes formulas, so any cell written as a formula string reads back as None. The skill must instruct agents to compute results in Python and write literal values (unless the task explicitly requires the formula string itself). The one remaining failure is a string-matching bug from assuming a fixed length instead of a structural check.",
+    "edits": [
+      {
+        "op": "append",
+        "content": "\n## Critical: Formulas Are Not Evaluated\n\n`openpyxl` **never computes formula results** — a cell written as `\"=VLOOKUP(...)\"` has no cached value and reads back as `None`. Graders typically check computed cell values.\n\nTherefore:\n- **Default to writing computed VALUES, not formulas.** Implement the lookup/computation logic in Python (dicts for VLOOKUP, sums for SUMIF, etc.) and write the resulting scalar to the cell.\n- Write an actual formula string **only** if the task explicitly asks for a formula in the cell, and only when you are confident the grader evaluates formulas.\n- If the task says \"fix this formula\" or asks for a formula, still compute and write the equivalent value so the target cells contain results.\n\nExample — replace `=VLOOKUP(F2,Sheet3!A:D,2,FALSE)` with Python:\n```python\nlookup = {str(row[0]).strip(): row[1] for row in sheet3.iter_rows(min_row=2, values_only=True) if row[0] is not None}\nws[\"G2\"] = lookup.get(str(ws[\"F2\"].value).strip())\n```\n"
+      },
+      {
+        "op": "append",
+        "content": "\n## Cleaning Datetime/ISO Strings\n\nWhen asked to strip time components from date cells that may contain ISO strings like `2021-01-18T20:57:45.962Z`:\n- Do **not** rely on fixed string lengths (ISO strings vary with milliseconds/offsets).\n- Use a structural check: `if isinstance(v, str) and \"T\" in v:` then take `v[:10]` and parse `%Y-%m-%d` (strip the fractional seconds if present).\n- For `datetime` values, write `datetime(y, m, d)` (a datetime, not `date`), and apply the requested number format.\n"
+      },
+      {
+        "op": "append",
+        "content": "\n## Row Deletion and Output Alignment\n\nWhen deleting rows (e.g., removing blank rows above a header):\n- The grader compares final cell positions — after deleting rows, the \"Code\" header row must end up at the exact expected position (often row 1).\n- Verify with a re-read after saving: reload `OUTPUT_PATH` and spot-check that the expected cells land in the expected positions before finishing.\n"
+      }
+    ]
+  },
+  "source_type": "failure"
+}

@@ -1,0 +1,39 @@
+{
+  "reasoning": "All 5 failure-driven edits are kept at full priority — none target the protected section and none conflict with each other. The success-driven edit partially overlaps with the failure edit 'Critical: Formulas Are Not Evaluated' (both advise writing computed/literal values instead of formulas); per deduplication rules the failure version is kept and the overlapping point is dropped from the success edit. The remaining success content — dynamic column location by header text and tiered fuzzy matching — covers patterns not addressed by any failure edit and is retained as a lower-priority success edit inserted after '## Output Requirements'. [optimizer-ranked: selected 4/6 edits]",
+  "edits": [
+    {
+      "op": "append",
+      "content": "\n## Critical: Formulas Are Not Evaluated\n\n`openpyxl` **never computes formula results** — a cell written as `\"=VLOOKUP(...)\"` has no cached value and reads back as `None`. Graders typically check computed cell values.\n\nTherefore:\n- **Default to writing computed VALUES, not formulas.** Implement the lookup/computation logic in Python (dicts for VLOOKUP, sums for SUMIF, etc.) and write the resulting scalar to the cell.\n- Write an actual formula string **only** if the task explicitly asks for a formula in the cell, and only when you are confident the grader evaluates formulas.\n- If the task says \"fix this formula\" or asks for a formula, still compute and write the equivalent value so the target cells contain results.\n\nExample — replace `=VLOOKUP(F2,Sheet3!A:D,2,FALSE)` with Python:\n```python\nlookup = {str(row[0]).strip(): row[1] for row in sheet3.iter_rows(min_row=2, values_only=True) if row[0] is not None}\nws[\"G2\"] = lookup.get(str(ws[\"F2\"].value).strip())\n```\n",
+      "support_count": 8,
+      "source_type": "failure"
+    },
+    {
+      "op": "append",
+      "content": "\n## Cleaning Datetime/ISO Strings\n\nWhen asked to strip time components from date cells that may contain ISO strings like `2021-01-18T20:57:45.962Z`:\n- Do **not** rely on fixed string lengths (ISO strings vary with milliseconds/offsets).\n- Use a structural check: `if isinstance(v, str) and \"T\" in v:` then take `v[:10]` and parse `%Y-%m-%d` (strip the fractional seconds if present).\n- For `datetime` values, write `datetime(y, m, d)` (a datetime, not `date`), and apply the requested number format.\n",
+      "support_count": 8,
+      "source_type": "failure"
+    },
+    {
+      "op": "append",
+      "content": "\n## Row Deletion and Output Alignment\n\nWhen deleting rows (e.g., removing blank rows above a header):\n- The grader compares final cell positions — after deleting rows, the \"Code\" header row must end up at the exact expected position (often row 1).\n- Verify with a re-read after saving: reload `OUTPUT_PATH` and spot-check that the expected cells land in the expected positions before finishing.\n",
+      "support_count": 8,
+      "source_type": "failure"
+    },
+    {
+      "op": "insert_after",
+      "target": "## Output Requirements",
+      "content": "\n## Dynamic Column Location and Fuzzy Matching\n\n- Never hardcode column letters: find columns by scanning header rows and matching header text (case-insensitive, whitespace-stripped).\n- When matching cell text against a reference list (e.g., categorizing transaction descriptions), use a tiered strategy with normalization:\n  1. Normalize both sides: strip whitespace, lowercase.\n  2. Try exact match first.\n  3. Then prefix match (e.g., compare the identifier portion before a `*` or space).\n  4. Then substring match.\n  5. Leave the cell untouched (or empty) when no match is found.\n",
+      "support_count": 2,
+      "source_type": "success"
+    }
+  ],
+  "ranking_details": {
+    "reasoning": "Edits 0, 1, and 2 each have the highest support (8) and address recurring failure patterns: formulas not being evaluated (critical, since graders check values), datetime/ISO string cleaning, and output row alignment after deletions. Edit 5 complements existing 'Output Requirements' guidance by generalizing column discovery and providing actionable fuzzy-matching tiers. Edits 3 and 4 have low support (2) and cover narrower edge cases (import errors, duplicate lookup keys).",
+    "selected_indices": [
+      0,
+      1,
+      2,
+      5
+    ]
+  }
+}

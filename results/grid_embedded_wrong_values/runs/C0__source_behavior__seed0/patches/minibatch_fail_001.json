@@ -1,0 +1,25 @@
+{
+  "batch_size": 2,
+  "failure_summary": [
+    {
+      "failure_type": "exec-error",
+      "count": 1,
+      "description": "Imported non-existent/unstable openpyxl symbol (datetime_to_W3C) causing ImportError"
+    },
+    {
+      "failure_type": "eval-mismatch",
+      "count": 1,
+      "description": "Wrote formulas via openpyxl without computing them; openpyxl does not evaluate formulas so graded cells read as None"
+    }
+  ],
+  "patch": {
+    "reasoning": "Both failures stem from formula-centric solutions. One used an undocumented openpyxl import that doesn't exist in modern versions; the other assumed written formulas would be evaluated, but openpyxl only stores formula strings — the graded output cells ended up empty. The skill needs explicit guidance: (1) stick to the stable documented openpyxl API, and (2) when the deliverable is a computed cell value, compute it in Python and write the literal value instead of (or in addition to) a formula.",
+    "edits": [
+      {
+        "op": "append",
+        "content": "\n## Formula Handling and Computed Values\n\n- `openpyxl` does **not** evaluate formulas — a cell assigned a formula string (e.g. `ws[\"C6\"] = \"=INDEX(...)\"`) stores only the text. Reading that cell back (or grading it) yields `None`, not the computed result.\n- If the task expects cells to **contain values** (e.g. lookup results, computed rates, filled columns), compute the result in Python and write the **literal value** into the cell.\n- If the task explicitly requires a formula to be present in the output, you may write the formula string — but only when the instruction itself demands a live formula, and never as a substitute for the computed value.\n- Never rely on undocumented/private `openpyxl` symbols (anything not in the public API such as `load_workbook`, `Workbook`, `cell`, `ws.iter_rows`, `openpyxl.utils.get_column_letter`). These do not exist across versions and cause ImportErrors. Perform date/number handling with the standard library (`datetime`) instead.\n"
+      }
+    ]
+  },
+  "source_type": "failure"
+}

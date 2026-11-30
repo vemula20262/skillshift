@@ -1,0 +1,19 @@
+{
+  "batch_size": 1,
+  "success_patterns": [
+    "Conditional row deletion is implemented by first collecting matching row indices, then deleting in reverse (bottom-to-top) order to avoid index shifting after each delete_rows call.",
+    "When an instruction names multiple specific sheets, iterate over those sheet names explicitly rather than wb.active or all sheets.",
+    "Text matching should be case-insensitive substring check (str(val).lower()) to be robust to casing variants like 'To Be Processed'."
+  ],
+  "patch": {
+    "reasoning": "The batch shows a common pattern not covered in the skill: safe conditional row deletion across multiple named sheets. The reverse-order deletion idiom and substring matching are broadly applicable to filter/delete tasks and prevent classic off-by-one bugs.",
+    "edits": [
+      {
+        "op": "insert_after",
+        "target": "## Output Requirements",
+        "content": "\n## Conditional Row Deletion\n\nWhen deleting rows based on a condition (e.g., a cell containing certain text):\n\n1. Collect all matching row indices first — do NOT delete while iterating forward.\n2. Delete in **reverse order** (bottom to top) so earlier row indices remain valid:\n\n```python\nrows_to_delete = [\n    r for r in range(start_row, ws.max_row + 1)\n    if ws.cell(row=r, column=col).value is not None\n    and \"to be processed\" in str(ws.cell(row=r, column=col).value).lower()\n]\nfor r in reversed(rows_to_delete):\n    ws.delete_rows(r)\n```\n\n3. When the instruction names specific sheets, loop over those sheet names explicitly (`wb[name]`) instead of using `wb.active`.\n4. Use a case-insensitive substring match (`str(val).lower()`) unless an exact match is required.\n"
+      }
+    ]
+  },
+  "source_type": "success"
+}

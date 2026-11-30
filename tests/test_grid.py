@@ -147,6 +147,36 @@ class GridTests(unittest.TestCase):
         self.assertTrue(all(o["state"] == "skipped_completed" for o in self.run_all(again).values()))
         self.assertEqual(again.calls, [])
 
+    def test_eval_workers_override_is_runtime_only(self):
+        from unittest import mock
+        from skillshift import update
+
+        seen = {}
+
+        def fake_batch(**kw):
+            seen.setdefault("workers", []).append(kw["max_api_workers"])
+            seen.setdefault("dirs", []).append(kw["out_root"])
+            return [{"id": i["id"], "pass": True} for i in kw["items"]]
+
+        items = [{"id": "t1"}]
+        target = "skillopt.envs.spreadsheetbench.rollout.run_spreadsheet_batch_codegen"
+        with mock.patch(target, fake_batch), mock.patch.object(update, "model_call_failures", lambda r: []):
+            update.evaluate_skill(self.cfg, "skill", items, self.root / "cache", "val")
+            update.evaluate_skill(self.cfg, "skill", items, self.root / "cache", "val", workers=4)
+        self.assertEqual(seen["workers"], [self.cfg["executor"]["workers"], 4])
+        self.assertEqual(seen["dirs"][0], seen["dirs"][1])  # same score cache either way
+
+        calls = []
+
+        def fake_run_update(cfg, **kw):
+            calls.append(kw.get("eval_workers"))
+            return FakeRunUpdate()(cfg, **{k: v for k, v in kw.items() if k != "eval_workers"})
+
+        grid.run_one(self.cfg, seed=0, pool="C0", selector=SPEC["selectors"][0], pool_path=self.pools["C0"],
+                     attempts_root=self.root, out_root=self.out, ledger=self.ledger, val_ids=self.val_ids,
+                     run_update=fake_run_update, eval_workers=4, **QUIET)
+        self.assertEqual(calls, [4])
+
     def test_failed_run_is_logged_and_left_partial(self):
         fake = FakeRunUpdate(fail_on={"C0__unfiltered__seed0"})
         outcome = self.run_all(fake)[(0, "C0", "unfiltered")]

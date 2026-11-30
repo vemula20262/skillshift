@@ -1,0 +1,20 @@
+{
+  "batch_size": 2,
+  "success_patterns": [
+    "When instructions reference Excel formulas/mechanisms (VLOOKUP, nested IF, VBA) that are unusable or fragile, implement the equivalent logic directly in Python (e.g., build an in-memory lookup from existing columns) rather than writing formula strings into cells.",
+    "For fuzzy text matching against a lookup table, use tiered matching: exact match first, then prefix (e.g., text before '*'), then substring — all case-insensitive and stripped of whitespace.",
+    "When overwriting an existing output column, first clear prior values in that column (below the header) before writing new ones.",
+    "Handle datetime values robustly: accept both datetime and date cell values from openpyxl, and write dates back as datetime objects."
+  ],
+  "patch": {
+    "reasoning": "Both trajectories succeeded by translating spreadsheet-idiom requests into Python computation over the actual data, and both required robust value handling (tiered/fuzzy lookup matching, clearing targets before writing, datetime normalization). These patterns are broadly applicable and not yet covered in the skill.",
+    "edits": [
+      {
+        "op": "append",
+        "target": "",
+        "content": "\n---\n\n## Implementing Formula-Style Logic in Python\n\nSome instructions reference Excel mechanisms (VLOOKUP, nested IFs, VBA, wildcard MATCH) that are unusable or fragile in the target environment. Do **not** write formula strings into cells — instead, compute the equivalent result in Python from the workbook's own data, then write plain values.\n\nExample: for a lookup table in columns A/B and descriptions in column D, build an in-memory mapping and apply it:\n\n```python\nlookup = [(str(ws.cell(r, 1).value).strip().lower(),\n           str(ws.cell(r, 2).value).strip())\n          for r in range(1, ws.max_row + 1)\n          if ws.cell(r, 1).value and ws.cell(r, 2).value]\n\ndef categorize(desc):\n    d = str(desc).strip().lower()\n    for key, cat in lookup:\n        if d == key:               # exact match first\n            return cat\n    for key, cat in lookup:\n        if d.startswith(key):      # prefix match (e.g., before '*')\n            return cat\n    for key, cat in lookup:\n        if key in d:               # substring fallback\n            return cat\n    return None\n```\n\n## Writing Values Safely\n\n- When filling an output column that already contains data, **clear its existing values first** (below the header), then write new ones:\n  ```python\n  for row in ws.iter_rows(min_row=2, min_col=3, max_col=3):\n      for cell in row:\n          cell.value = None\n  ```\n- Dates: openpyxl returns `datetime` (or occasionally `date`) objects. Normalize when reading and write back `datetime` objects so dates round-trip correctly:\n  ```python\n  import datetime\n  v = cell.value\n  d = v if isinstance(v, datetime.datetime) else datetime.datetime(v.year, v.month, v.day)\n  ```\n- Never write formula strings (e.g., `\"=VLOOKUP(...)\"`) unless the instruction explicitly asks for formulas — write computed values instead."
+      }
+    ]
+  },
+  "source_type": "success"
+}

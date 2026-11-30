@@ -1,0 +1,26 @@
+{
+  "batch_size": 1,
+  "failure_summary": [
+    {
+      "failure_type": "logic_error",
+      "count": 1,
+      "description": "Agent trusted the instruction's claimed string length (14) by hardcoding len==20 instead of detecting the ISO-8601 'T...Z' pattern, so fractional-second timestamps like '2021-01-18T20:57:45.962Z' were left unmodified."
+    },
+    {
+      "failure_type": "insufficient_verification",
+      "count": 1,
+      "description": "Agent never inspected actual cell values (e.g., sampled a 'T'/'Z' cell) before writing the transformation, so the length assumption went unchecked."
+    }
+  ],
+  "patch": {
+    "reasoning": "The failure came from hardcoding a stated string length instead of matching the actual pattern of the data. Adding guidance to (a) inspect real cell values before transforming and (b) match by structure/pattern (e.g., ISO-8601 with regex) rather than exact lengths will generalize to similar text-parsing tasks.",
+    "edits": [
+      {
+        "op": "append",
+        "target": "",
+        "content": "\n## Data Cleaning Gotchas\n\n- **Never filter by exact string length** taken from the instruction or a sample. Instructions may describe the pattern loosely or incorrectly. Match by *structure* instead — e.g., detect ISO-8601 timestamps with a regex like `r'^\\d{4}-\\d{2}-\\d{2}T[\\d:.]+Z$'` — so variants (with/without fractional seconds, different lengths) are all handled.\n- **Inspect actual cell values first.** Before writing the transformation, print or sample the raw `repr()` of a few target cells to see the true data types and formats. Strings in cells may differ from how the preview renders them.\n- When normalizing dates/datetimes, write a true `datetime`/`date` object (or match the format of correct cells like A2) rather than leaving text — evaluators and other tools expect typed values."
+      }
+    ]
+  },
+  "source_type": "failure"
+}

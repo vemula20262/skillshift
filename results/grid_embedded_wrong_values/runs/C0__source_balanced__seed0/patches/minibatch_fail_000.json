@@ -1,0 +1,47 @@
+{
+  "batch_size": 8,
+  "failure_summary": [
+    {
+      "failure_type": "eval-mismatch (formula cached value)",
+      "count": 4,
+      "description": "Agent writes Excel formulas via openpyxl; openpyxl does not evaluate formulas, so cells read back as None and fail value checks (trajectories 1, 2, 3, 6)."
+    },
+    {
+      "failure_type": "exec-error (invalid import)",
+      "count": 1,
+      "description": "Agent imported a non-existent openpyxl helper (datetime_to_W3C), causing ImportError (trajectory 3)."
+    },
+    {
+      "failure_type": "eval-mismatch (spurious zero fill)",
+      "count": 1,
+      "description": "Agent wrote 0 into cells that should remain empty/None (trajectory 8); similarly '-' into cells expected to hold 0 (trajectory 7)."
+    },
+    {
+      "failure_type": "eval-mismatch (value logic)",
+      "count": 2,
+      "description": "Correct expected values must be computed in Python; misinterpreting table layout/duplicate handling produced wrong values (trajectories 5, 7)."
+    }
+  ],
+  "patch": {
+    "reasoning": "The dominant failure (4/8) is writing formulas that openpyxl cannot evaluate, leaving target cells as None. The grader reads computed cell values, so the script must compute results in Python and write literal values. Secondary issues are hallucinated openpyxl imports and writing placeholder values (0, '-') into cells that should stay empty — both directly caused failures. These are all generalizable workflow rules, not task-specific fixes.",
+    "edits": [
+      {
+        "op": "append",
+        "content": "\n## Critical: Write Values, Not Formulas\n\nThe verifier reads **computed cell values**, but `openpyxl` does NOT evaluate formulas. If you write `ws[\"H3\"] = \"=E3-F3\"`, reading `H3` back yields `None`, and the task fails.\n\n**Rule**: Always compute the result in Python (from the literal/cached values read from the input workbook) and write the resulting **literal value** (number or string) into the target cell — never an Excel formula string, even when the user asks for a formula. Implement the formula's logic (IF, VLOOKUP, INDEX/MATCH, date-range checks, etc.) in Python instead.\n\nWhen the input workbook already contains formulas, `openpyxl` reads the *stored cached value* by default (`load_workbook(path)` gives `data_only` values only if loaded with `data_only=True`). If you need the evaluated result of an existing formula, load with `openpyxl.load_workbook(INPUT_PATH, data_only=True)` for reading, but always save a workbook loaded without `data_only=True` to preserve formulas elsewhere.\n"
+      },
+      {
+        "op": "append",
+        "content": "\n## Empty Cells vs. Placeholders\n\n- Do **not** write `0`, `\"\"`, or `\"-\"` into cells that the instruction implies should remain empty. If a target value doesn't exist (e.g., no overtime, no match), leave the cell as `None` (untouched) unless the instruction explicitly says otherwise.\n- Conversely, do not drop required values: read what the existing rows/data actually contain and mirror their conventions exactly when completing a table.\n"
+      },
+      {
+        "op": "append",
+        "content": "\n## Avoid Hallucinated APIs\n\nOnly use documented `openpyxl`/`pandas` APIs. Never import helpers you are unsure exist (e.g., `openpyxl.utils.datetime_to_W3C`). If you need date conversion, use the standard `datetime` module. Verify imports are standard: `openpyxl`, `openpyxl.styles`, `openpyxl.utils` (`get_column_letter`, `column_index_from_string`), `pandas`.\n"
+      },
+      {
+        "op": "append",
+        "content": "\n## Robust Row Iteration\n\nWhen transforming a column/range, do not skip rows based on strict format assumptions. Inspect actual cell values first (numbers may be stored as int/float, and some rows may be non-conforming, empty, or contain text). Apply a sane fallback (e.g., copy the value through or handle gracefully) rather than silently skipping, and iterate to `ws.max_row` over every populated row.\n"
+      }
+    ]
+  },
+  "source_type": "failure"
+}

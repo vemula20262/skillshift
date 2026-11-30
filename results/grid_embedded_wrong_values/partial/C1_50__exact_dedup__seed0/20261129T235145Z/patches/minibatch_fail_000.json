@@ -1,0 +1,35 @@
+{
+  "batch_size": 8,
+  "failure_summary": [
+    {
+      "failure_type": "formula_not_evaluated",
+      "count": 6,
+      "description": "Agent wrote Excel formula strings into cells; openpyxl does not evaluate formulas, so cells read as None instead of the expected computed values."
+    },
+    {
+      "failure_type": "value_type_mismatch",
+      "count": 1,
+      "description": "ISO-8601 'T...Z' timestamp strings not recognized/parsed because the length guard (==20 vs actual 14-ish) and format assumptions were wrong; cells must contain datetime values, not strings."
+    },
+    {
+      "failure_type": "logic_error",
+      "count": 1,
+      "description": "Row deletion logic used an all-columns-blank test and failed because 'blank rows' were defined relative to a different criterion than the eval expected."
+    }
+  ],
+  "patch": {
+    "reasoning": "Six of eight failures share one root cause: openpyxl stores formulas as strings and never evaluates them, so verification reads None. The grader expects computed values, so results must be computed in Python and written as literal values. One failure came from brittle pattern-matching on cell values (string length/exact format guards) that skipped rows; skill should instruct robust parsing and writing native types. Adding these as a new section addresses the batch's dominant patterns without duplicating existing content.",
+    "edits": [
+      {
+        "op": "append",
+        "content": "\n## Formulas vs. Computed Values (CRITICAL)\n\n`openpyxl` does **not** evaluate formulas. If you write `cell.value = \"=SUM(A1:A5)\"`, the cell stores the formula string and any reader will see the string/None, not the result. Evaluations check the **computed value** of cells.\n\n**Rule**: unless the instruction explicitly asks to insert an Excel formula, compute the result in Python and write the literal value (number, string, datetime).\n- Lookup/joins (VLOOKUP, INDEX/MATCH) → implement in Python (dict/loop) and write resulting values.\n- Aggregations (SUMIF, SUMPRODUCT) → compute in Python and write the number.\n- Text extraction (LEFT, TRIM, MID, FIND) → use Python string operations and write the string.\n- Handle lookup mismatches caused by whitespace/case with `.strip()` / case-insensitive comparison in Python.\n- If the instruction asks for a formula AND an evaluated result, write the computed value (evaluation cannot execute Excel formulas).\n\n## Writing Native Values, Not Strings\n\n- Dates/datetimes: write `datetime`/`date` objects, not strings, and set an appropriate `number_format` if formatting is requested.\n- Parse date-like strings robustly: use `datetime.fromisoformat` (handles `YYYY-MM-DDTHH:MM:SSZ` after stripping/normalizing the trailing `Z`) rather than assuming an exact length or exact format. If parsing fails, fall back to inspecting the actual value.\n- When cleaning cell values, iterate over all rows and apply the transformation based on value *type/shape* (e.g., contains 'T' and ends with 'Z'), not hardcoded string lengths.\n"
+      },
+      {
+        "op": "insert_after",
+        "target": "- Preserve sheets and cells not mentioned in the instruction.",
+        "content": "\n- Never leave a target cell as an unevaluated formula string when a concrete value is expected — compute it in Python.\n- After saving, re-open the output with `openpyxl` and assert target cells hold the expected Python values (not `None`, not formula strings).\n"
+      }
+    ]
+  },
+  "source_type": "failure"
+}

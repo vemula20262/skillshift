@@ -1,0 +1,20 @@
+{
+  "batch_size": 3,
+  "success_patterns": [
+    "Build a lookup dictionary from a source sheet and use .get(key, key) fallback to map values while preserving unmatched ones",
+    "When writing into an existing target range that may contain stale values, clear it first before writing new values",
+    "Write dates/datetimes as datetime objects (convert date to datetime) so cell types match the source data",
+    "Use string .strip() and None checks when matching site/key names across sheets to avoid whitespace mismatch"
+  ],
+  "patch": {
+    "reasoning": "All three trajectories succeeded using patterns not explicitly covered: dict-based value mapping with fallback, clearing stale target cells, and writing datetime-typed values (not date/strings) to match expected verification output. These generalize well to future spreadsheet tasks.",
+    "edits": [
+      {
+        "op": "insert_after",
+        "target": "## Output Requirements",
+        "content": "\n## Value Mapping & Lookup Patterns\n\n- For value replacement (e.g., full names → codes), build a plain `dict` mapping and use `mapping.get(value, value)` so unmatched values pass through unchanged.\n- For cross-sheet lookups, build a lookup dict from the source sheet first (key → values), then iterate the target sheet and match keys. Apply `.strip()` to strings and skip `None`/header rows to avoid whitespace or metadata mismatches.\n- If the destination range may already contain stale values, clear it (set cells to `None`) before writing new data.\n\n## Dates and Cell Types\n\n- Read dates with `isinstance(cell.value, datetime.datetime)` / `datetime.date`; normalize `date` → `datetime` when comparing or building sets.\n- Write results back as `datetime.datetime` objects (not strings or `date`) so cell types match the source data and evaluators."
+      }
+    ]
+  },
+  "source_type": "success"
+}

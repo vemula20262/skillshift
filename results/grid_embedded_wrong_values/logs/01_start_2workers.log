@@ -1,0 +1,702 @@
+{
+  "problems": [],
+  "run_problems": [],
+  "completed": 0,
+  "total": 45,
+  "api_calls_so_far": 303,
+  "runs": {
+    "C0__unfiltered__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__exact_dedup__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__semantic_dedup__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__source_balanced__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__source_behavior__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__unfiltered__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__exact_dedup__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__semantic_dedup__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__source_balanced__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__source_behavior__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__unfiltered__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__exact_dedup__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__semantic_dedup__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__source_balanced__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__source_behavior__seed0": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__unfiltered__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__exact_dedup__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__semantic_dedup__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__source_balanced__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__source_behavior__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__unfiltered__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__exact_dedup__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__semantic_dedup__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__source_balanced__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__source_behavior__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__unfiltered__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__exact_dedup__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__semantic_dedup__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__source_balanced__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__source_behavior__seed1": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__unfiltered__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__exact_dedup__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__semantic_dedup__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__source_balanced__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C0__source_behavior__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__unfiltered__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__exact_dedup__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__semantic_dedup__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__source_balanced__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C1_50__source_behavior__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__unfiltered__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__exact_dedup__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__semantic_dedup__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__source_balanced__seed2": {
+      "state": "missing",
+      "problems": []
+    },
+    "C3__source_behavior__seed2": {
+      "state": "missing",
+      "problems": []
+    }
+  }
+}
+    [2/6 REFLECT minibatch] failure=9→2 groups  success=3→1 groups  (M=8, L=4, workers=2)
+      [analyst] 1/3 minibatch_fail_001 (1 trajs) → 2 edits
+      [analyst] 2/3 minibatch_fail_000 (8 trajs) → 2 edits
+      [analyst] 3/3 minibatch_succ_000 (3 trajs) → 1 edits
+  [spreadsheet codegen-single] total=30 done=0 pending=30 workers=2 task_timeout=120s
+    1/30 id=46240      FAIL  turns=1   cases=0/1  dt=10s
+    2/30 id=269-44     FAIL  turns=1   cases=0/1  dt=12s
+    3/30 id=41265      PASS  turns=1   cases=1/1  dt=24s
+    4/30 id=41978      FAIL  turns=1   cases=0/1  dt=26s
+    5/30 id=53647      FAIL  turns=1   cases=0/1  dt=39s
+    6/30 id=53449      PASS  turns=1   cases=1/1  dt=44s
+    7/30 id=61-4       FAIL  turns=1   cases=0/1  dt=46s
+    8/30 id=5835       FAIL  turns=1   cases=0/1  dt=51s
+    9/30 id=440-24     PASS  turns=1   cases=1/1  dt=64s
+    10/30 id=24-23      PASS  turns=1   cases=1/1  dt=73s
+    11/30 id=157-4      PASS  turns=1   cases=1/1  dt=82s
+    12/30 id=42526      PASS  turns=1   cases=1/1  dt=94s
+    13/30 id=269-43     PASS  turns=1   cases=1/1  dt=109s
+    14/30 id=57033      FAIL  turns=1   cases=0/1  dt=110s
+    15/30 id=34210      PASS  turns=1   cases=1/1  dt=116s
+    16/30 id=32293      FAIL  turns=1   cases=0/1  dt=119s
+    17/30 id=50682      FAIL  turns=1   cases=0/1  dt=124s
+    18/30 id=51249      FAIL  turns=1   cases=0/1  dt=126s
+    19/30 id=45372      FAIL  turns=1   cases=0/1  dt=135s
+    20/30 id=325-44     FAIL  turns=1   cases=0/1  dt=143s
+    21/30 id=267-21     PASS  turns=1   cases=1/1  dt=144s
+    22/30 id=57612      FAIL  turns=1   cases=0/1  dt=151s
+    23/30 id=53161      FAIL  turns=1   cases=0/1  dt=172s
+    24/30 id=50971      PASS  turns=1   cases=1/1  dt=192s
+    25/30 id=359-21     PASS  turns=1   cases=1/1  dt=199s
+    26/30 id=488-14     PASS  turns=1   cases=1/1  dt=214s
+    27/30 id=9391       FAIL  turns=1   cases=0/1  dt=218s
+    28/30 id=55979      FAIL  turns=1   cases=0/1  dt=224s
+    29/30 id=448-11     PASS  turns=1   cases=1/1  dt=238s
+    30/30 id=45937      FAIL  turns=1   cases=0/1  dt=248s
+  [spreadsheet codegen-single] total=30 done=0 pending=30 workers=2 task_timeout=120s
+    1/30 id=46240      PASS  turns=1   cases=1/1  dt=8s
+    2/30 id=269-44     FAIL  turns=1   cases=0/1  dt=21s
+    3/30 id=41978      PASS  turns=1   cases=1/1  dt=26s
+    4/30 id=41265      PASS  turns=1   cases=1/1  dt=30s
+    5/30 id=53647      FAIL  turns=1   cases=0/1  dt=37s
+    6/30 id=53449      FAIL  turns=1   cases=0/1  dt=45s
+    7/30 id=5835       FAIL  turns=1   cases=0/1  dt=55s
+    8/30 id=61-4       PASS  turns=1   cases=1/1  dt=75s
+    9/30 id=24-23      PASS  turns=1   cases=1/1  dt=80s
+    10/30 id=440-24     PASS  turns=1   cases=1/1  dt=92s
+    11/30 id=57033      PASS  turns=1   cases=1/1  dt=107s
+    12/30 id=157-4      PASS  turns=1   cases=1/1  dt=110s
+    13/30 id=269-43     PASS  turns=1   cases=1/1  dt=118s
+    14/30 id=42526      FAIL  turns=1   cases=0/1  dt=125s
+    15/30 id=34210      PASS  turns=1   cases=1/1  dt=126s
+    16/30 id=32293      PASS  turns=1   cases=1/1  dt=165s
+    17/30 id=50682      FAIL  turns=1   cases=0/1  dt=170s
+    18/30 id=51249      PASS  turns=1   cases=1/1  dt=173s
+    19/30 id=325-44     FAIL  turns=1   cases=0/1  dt=184s
+    20/30 id=45372      FAIL  turns=1   cases=0/1  dt=185s
+    21/30 id=57612      PASS  turns=1   cases=1/1  dt=193s
+    22/30 id=267-21     PASS  turns=1   cases=1/1  dt=194s
+    23/30 id=50971      FAIL  turns=1   cases=0/1  dt=203s
+    24/30 id=9391       FAIL  turns=1   cases=0/1  dt=233s
+    25/30 id=53161      PASS  turns=1   cases=1/1  dt=241s
+    26/30 id=359-21     PASS  turns=1   cases=1/1  dt=243s
+    27/30 id=488-14     PASS  turns=1   cases=1/1  dt=249s
+    28/30 id=45937      FAIL  turns=1   cases=0/1  dt=268s
+    29/30 id=448-11     PASS  turns=1   cases=1/1  dt=278s
+    30/30 id=55979      PASS  turns=1   cases=1/1  dt=281s
+  [spreadsheet codegen-single] total=30 done=0 pending=30 workers=2 task_timeout=120s
+    1/30 id=334-11     PASS  turns=1   cases=1/1  dt=7s
+    2/30 id=39046      FAIL  turns=1   cases=0/1  dt=34s
+    3/30 id=304-35     FAIL  turns=1   cases=0/1  dt=37s
+    4/30 id=477-45     PASS  turns=1   cases=1/1  dt=52s
+    5/30 id=59129      FAIL  turns=1   cases=0/1  dt=56s
+    6/30 id=50250      PASS  turns=1   cases=1/1  dt=62s
+    7/30 id=32562      PASS  turns=1   cases=1/1  dt=62s
+    8/30 id=35739      FAIL  turns=1   cases=0/1  dt=71s
+    9/30 id=183-8      FAIL  turns=1   cases=0/1  dt=74s
+    10/30 id=44296      FAIL  turns=1   cases=0/1  dt=80s
+    11/30 id=17111      PASS  turns=1   cases=1/1  dt=89s
+    12/30 id=395-36     FAIL  turns=1   cases=0/1  dt=94s
+    13/30 id=50486      FAIL  turns=1   cases=0/1  dt=96s
+    14/30 id=38703      PASS  turns=1   cases=1/1  dt=109s
+    15/30 id=56419      FAIL  turns=1   cases=0/1  dt=110s
+    16/30 id=47827      PASS  turns=1   cases=1/1  dt=118s
+    17/30 id=37378      FAIL  turns=1   cases=0/1  dt=124s
+    18/30 id=510-3      PASS  turns=1   cases=1/1  dt=136s
+    19/30 id=28-7       FAIL  turns=1   cases=0/1  dt=140s
+    20/30 id=54085      FAIL  turns=1   cases=0/1  dt=148s
+    21/30 id=44389      FAIL  turns=1   cases=0/1  dt=159s
+    22/30 id=41410      FAIL  turns=1   cases=0/1  dt=170s
+    23/30 id=15387      FAIL  turns=1   cases=0/1  dt=216s
+    24/30 id=45738      FAIL  turns=1   cases=0/1  dt=232s
+    25/30 id=108-24     PASS  turns=1   cases=1/1  dt=281s
+    26/30 id=4714       PASS  turns=1   cases=1/1  dt=325s
+    27/30 id=37086      FAIL  turns=1   cases=0/1  dt=348s
+    28/30 id=30930      PASS  turns=1   cases=1/1  dt=383s
+    29/30 id=56378      FAIL  turns=1   cases=0/1  dt=398s
+    30/30 id=39667      FAIL  turns=1   cases=0/1  dt=427s
+  [spreadsheet codegen-single] total=30 done=0 pending=30 workers=2 task_timeout=120s
+    1/30 id=334-11     PASS  turns=1   cases=1/1  dt=45s
+    2/30 id=39046      PASS  turns=1   cases=1/1  dt=58s
+    3/30 id=59129      PASS  turns=1   cases=1/1  dt=117s
+    4/30 id=304-35     PASS  turns=1   cases=1/1  dt=148s
+    5/30 id=477-45     PASS  turns=1   cases=1/1  dt=148s
+    6/30 id=50250      FAIL  turns=1   cases=0/1  dt=162s
+    7/30 id=32562      FAIL  turns=1   cases=0/1  dt=166s
+    8/30 id=183-8      FAIL  turns=1   cases=0/1  dt=173s
+    9/30 id=35739      PASS  turns=1   cases=1/1  dt=179s
+    10/30 id=44296      PASS  turns=1   cases=1/1  dt=188s
+    11/30 id=17111      PASS  turns=1   cases=1/1  dt=188s
+    12/30 id=50486      FAIL  turns=1   cases=0/1  dt=196s
+    13/30 id=395-36     PASS  turns=1   cases=1/1  dt=200s
+    14/30 id=38703      PASS  turns=1   cases=1/1  dt=203s
+    15/30 id=56419      PASS  turns=1   cases=1/1  dt=212s
+    16/30 id=37378      PASS  turns=1   cases=1/1  dt=225s
+    17/30 id=47827      PASS  turns=1   cases=1/1  dt=232s
+    18/30 id=510-3      PASS  turns=1   cases=1/1  dt=237s
+    19/30 id=54085      PASS  turns=1   cases=1/1  dt=243s
+    20/30 id=44389      PASS  turns=1   cases=1/1  dt=250s
+    21/30 id=28-7       PASS  turns=1   cases=1/1  dt=253s
+    22/30 id=41410      PASS  turns=1   cases=1/1  dt=271s
+    23/30 id=15387      FAIL  turns=1   cases=0/1  dt=279s
+    24/30 id=108-24     PASS  turns=1   cases=1/1  dt=292s
+    25/30 id=4714       PASS  turns=1   cases=1/1  dt=313s
+    26/30 id=37086      FAIL  turns=1   cases=0/1  dt=325s
+    27/30 id=30930      PASS  turns=1   cases=1/1  dt=332s
+    28/30 id=56378      FAIL  turns=1   cases=0/1  dt=351s
+    29/30 id=45738      FAIL  turns=1   cases=0/1  dt=356s
+    30/30 id=39667      FAIL  turns=1   cases=0/1  dt=367s
+[grid] C0__unfiltered__seed0: completed
+    [2/6 REFLECT minibatch] failure=10→2 groups  success=2→1 groups  (M=8, L=4, workers=2)
+      [analyst] 1/3 minibatch_fail_000 (8 trajs) → 3 edits
+      [analyst] 2/3 minibatch_succ_000 (2 trajs) → 1 edits
+      [analyst] 3/3 minibatch_fail_001 (2 trajs) → 1 edits
+  [spreadsheet codegen-single] total=30 done=30 pending=0 workers=2 task_timeout=120s
+  [spreadsheet codegen-single] total=30 done=0 pending=30 workers=2 task_timeout=120s
+    1/30 id=46240      PASS  turns=1   cases=1/1  dt=9s
+    2/30 id=269-44     FAIL  turns=1   cases=0/1  dt=11s
+    3/30 id=41265      PASS  turns=1   cases=1/1  dt=26s
+    4/30 id=41978      PASS  turns=1   cases=1/1  dt=26s
+    5/30 id=53647      FAIL  turns=1   cases=0/1  dt=39s
+    6/30 id=53449      PASS  turns=1   cases=1/1  dt=48s
+    7/30 id=5835       FAIL  turns=1   cases=0/1  dt=56s
+    8/30 id=24-23      PASS  turns=1   cases=1/1  dt=76s
+    9/30 id=440-24     PASS  turns=1   cases=1/1  dt=89s
+    10/30 id=61-4       PASS  turns=1   cases=1/1  dt=89s
+    11/30 id=157-4      FAIL  turns=1   cases=0/1  dt=103s
+    12/30 id=57033      PASS  turns=1   cases=1/1  dt=117s
+    13/30 id=42526      PASS  turns=1   cases=1/1  dt=124s
+    14/30 id=34210      FAIL  turns=1   cases=0/1  dt=129s
+    15/30 id=269-43     PASS  turns=1   cases=1/1  dt=130s
+    16/30 id=32293      PASS  turns=1   cases=1/1  dt=137s
+    17/30 id=51249      PASS  turns=1   cases=1/1  dt=146s
+    18/30 id=50682      FAIL  turns=1   cases=0/1  dt=147s
+    19/30 id=45372      FAIL  turns=1   cases=0/1  dt=158s
+    20/30 id=267-21     PASS  turns=1   cases=1/1  dt=166s
+    21/30 id=325-44     FAIL  turns=1   cases=0/1  dt=171s
+    22/30 id=57612      PASS  turns=1   cases=1/1  dt=173s
+    23/30 id=50971      FAIL  turns=1   cases=0/1  dt=192s
+    24/30 id=9391       PASS  turns=1   cases=1/1  dt=221s
+    25/30 id=359-21     PASS  turns=1   cases=1/1  dt=227s
+    26/30 id=488-14     PASS  turns=1   cases=1/1  dt=236s
+    27/30 id=55979      PASS  turns=1   cases=1/1  dt=246s
+    28/30 id=53161      TIMEOUT  turns=0   cases=0/0  dt=291s
+    29/30 id=45937      FAIL  turns=1   cases=0/1  dt=307s
+    30/30 id=448-11     PASS  turns=1   cases=1/1  dt=315s
+  [spreadsheet codegen-single] total=30 done=30 pending=0 workers=2 task_timeout=120s
+  [spreadsheet codegen-single] total=30 done=0 pending=30 workers=2 task_timeout=120s
+    1/30 id=334-11     PASS  turns=1   cases=1/1  dt=11s
+    2/30 id=39046      PASS  turns=1   cases=1/1  dt=32s
+    3/30 id=59129      FAIL  turns=1   cases=0/1  dt=53s
+    4/30 id=477-45     PASS  turns=1   cases=1/1  dt=62s
+    5/30 id=32562      FAIL  turns=1   cases=0/1  dt=67s
+    6/30 id=50250      PASS  turns=1   cases=1/1  dt=74s
+    7/30 id=183-8      FAIL  turns=1   cases=0/1  dt=89s
+    8/30 id=304-35     PASS  turns=1   cases=1/1  dt=90s
+    9/30 id=35739      PASS  turns=1   cases=1/1  dt=126s
+    10/30 id=17111      PASS  turns=1   cases=1/1  dt=169s
+    11/30 id=44296      TIMEOUT  turns=0   cases=0/0  dt=215s
+    12/30 id=395-36     FAIL  turns=1   cases=0/1  dt=232s
+    13/30 id=50486      FAIL  turns=1   cases=0/1  dt=279s
+    14/30 id=38703      PASS  turns=1   cases=1/1  dt=315s
+    15/30 id=56419      PASS  turns=1   cases=1/1  dt=348s
+    16/30 id=47827      PASS  turns=1   cases=1/1  dt=371s
+    17/30 id=37378      PASS  turns=1   cases=1/1  dt=384s
+    18/30 id=510-3      PASS  turns=1   cases=1/1  dt=414s
+    19/30 id=28-7       PASS  turns=1   cases=1/1  dt=430s
+    20/30 id=54085      PASS  turns=1   cases=1/1  dt=484s
+    21/30 id=44389      PASS  turns=1   cases=1/1  dt=489s
+    22/30 id=41410      PASS  turns=1   cases=1/1  dt=537s
+    23/30 id=15387      PASS  turns=1   cases=1/1  dt=542s
+    24/30 id=108-24     PASS  turns=1   cases=1/1  dt=566s
+    25/30 id=45738      FAIL  turns=1   cases=0/1  dt=570s
+    26/30 id=37086      FAIL  turns=1   cases=0/1  dt=581s
+    27/30 id=4714       PASS  turns=1   cases=1/1  dt=582s
+    28/30 id=30930      PASS  turns=1   cases=1/1  dt=595s
+    29/30 id=39667      FAIL  turns=1   cases=0/1  dt=613s
+    30/30 id=56378      PASS  turns=1   cases=1/1  dt=615s
+[grid] C0__exact_dedup__seed0: completed
+    [2/6 REFLECT minibatch] failure=4→1 groups  success=1→1 groups  (M=8, L=4, workers=2)
+      [analyst] 1/2 minibatch_succ_000 (1 trajs) → 1 edits
+      [analyst] 2/2 minibatch_fail_000 (4 trajs) → 1 edits
+  [spreadsheet codegen-single] total=30 done=30 pending=0 workers=2 task_timeout=120s
+  [spreadsheet codegen-single] total=30 done=0 pending=30 workers=2 task_timeout=120s
+    1/30 id=269-44     FAIL  turns=1   cases=0/1  dt=10s
+    2/30 id=46240      PASS  turns=1   cases=1/1  dt=10s
+    3/30 id=41265      PASS  turns=1   cases=1/1  dt=17s
+    4/30 id=41978      PASS  turns=1   cases=1/1  dt=24s
+    5/30 id=53647      FAIL  turns=1   cases=0/1  dt=29s
+    6/30 id=53449      PASS  turns=1   cases=1/1  dt=39s
+    7/30 id=5835       FAIL  turns=1   cases=0/1  dt=48s
+    8/30 id=61-4       PASS  turns=1   cases=1/1  dt=58s
+    9/30 id=24-23      PASS  turns=1   cases=1/1  dt=62s
+    10/30 id=440-24     PASS  turns=1   cases=1/1  dt=72s
+    11/30 id=157-4      PASS  turns=1   cases=1/1  dt=81s
+    12/30 id=57033      PASS  turns=1   cases=1/1  dt=86s
+    13/30 id=42526      PASS  turns=1   cases=1/1  dt=94s
+    14/30 id=269-43     PASS  turns=1   cases=1/1  dt=96s
+    15/30 id=34210      PASS  turns=1   cases=1/1  dt=100s
+    16/30 id=32293      PASS  turns=1   cases=1/1  dt=105s
+    17/30 id=51249      PASS  turns=1   cases=1/1  dt=117s
+    18/30 id=50682      FAIL  turns=1   cases=0/1  dt=135s
+    19/30 id=45372      FAIL  turns=1   cases=0/1  dt=147s
+    20/30 id=325-44     FAIL  turns=1   cases=0/1  dt=170s
+    21/30 id=57612      PASS  turns=1   cases=1/1  dt=180s
+    22/30 id=267-21     PASS  turns=1   cases=1/1  dt=184s
+    23/30 id=50971      PASS  turns=1   cases=1/1  dt=195s
+    24/30 id=53161      FAIL  turns=1   cases=0/1  dt=215s
+    25/30 id=359-21     PASS  turns=1   cases=1/1  dt=223s
+    26/30 id=488-14     PASS  turns=1   cases=1/1  dt=231s
+    27/30 id=55979      PASS  turns=1   cases=1/1  dt=241s
+    28/30 id=9391       PASS  turns=1   cases=1/1  dt=280s
+    29/30 id=45937      FAIL  turns=1   cases=0/1  dt=286s
+    30/30 id=448-11     FAIL  turns=1   cases=0/1  dt=296s
+  [spreadsheet codegen-single] total=30 done=30 pending=0 workers=2 task_timeout=120s
+  [spreadsheet codegen-single] total=30 done=0 pending=30 workers=2 task_timeout=120s
+    1/30 id=334-11     PASS  turns=1   cases=1/1  dt=12s
+    2/30 id=39046      PASS  turns=1   cases=1/1  dt=17s
+    3/30 id=59129      FAIL  turns=1   cases=0/1  dt=32s
+    4/30 id=304-35     PASS  turns=1   cases=1/1  dt=39s
+    5/30 id=477-45     PASS  turns=1   cases=1/1  dt=41s
+    6/30 id=32562      PASS  turns=1   cases=1/1  dt=52s
+    7/30 id=183-8      FAIL  turns=1   cases=0/1  dt=68s
+    8/30 id=35739      PASS  turns=1   cases=1/1  dt=78s
+    9/30 id=50250      PASS  turns=1   cases=1/1  dt=79s
+    10/30 id=17111      PASS  turns=1   cases=1/1  dt=88s
+    11/30 id=44296      PASS  turns=1   cases=1/1  dt=92s
+    12/30 id=50486      FAIL  turns=1   cases=0/1  dt=98s
+    13/30 id=395-36     FAIL  turns=1   cases=0/1  dt=103s
+    14/30 id=38703      PASS  turns=1   cases=1/1  dt=104s
+    15/30 id=47827      PASS  turns=1   cases=1/1  dt=113s
+    16/30 id=56419      FAIL  turns=1   cases=0/1  dt=130s
+    17/30 id=37378      PASS  turns=1   cases=1/1  dt=130s
+    18/30 id=28-7       PASS  turns=1   cases=1/1  dt=162s
+    19/30 id=510-3      PASS  turns=1   cases=1/1  dt=168s
+    20/30 id=44389      PASS  turns=1   cases=1/1  dt=176s
+    21/30 id=41410      PASS  turns=1   cases=1/1  dt=183s
+    22/30 id=54085      PASS  turns=1   cases=1/1  dt=202s
+    23/30 id=15387      PASS  turns=1   cases=1/1  dt=205s
+    24/30 id=108-24     PASS  turns=1   cases=1/1  dt=217s
+    25/30 id=45738      FAIL  turns=1   cases=0/1  dt=217s
+    26/30 id=37086      PASS  turns=1   cases=1/1  dt=233s
+    27/30 id=4714       FAIL  turns=1   cases=0/1  dt=237s
+    28/30 id=30930      PASS  turns=1   cases=1/1  dt=241s
+    29/30 id=39667      FAIL  turns=1   cases=0/1  dt=253s
+    30/30 id=56378      PASS  turns=1   cases=1/1  dt=262s
+[grid] C0__semantic_dedup__seed0: completed
+    [2/6 REFLECT minibatch] failure=9→2 groups  success=3→1 groups  (M=8, L=4, workers=2)
+      [analyst] 1/3 minibatch_fail_001 (1 trajs) → 1 edits
+      [analyst] 2/3 minibatch_fail_000 (8 trajs) → 4 edits
+      [analyst] 3/3 minibatch_succ_000 (3 trajs) → 2 edits
+  [spreadsheet codegen-single] total=30 done=30 pending=0 workers=2 task_timeout=120s
+  [spreadsheet codegen-single] total=30 done=0 pending=30 workers=2 task_timeout=120s
+    1/30 id=46240      FAIL  turns=1   cases=0/1  dt=14s
+    2/30 id=269-44     FAIL  turns=1   cases=0/1  dt=17s
+    3/30 id=41265      PASS  turns=1   cases=1/1  dt=25s
+    4/30 id=41978      PASS  turns=1   cases=1/1  dt=26s
+    5/30 id=53647      FAIL  turns=1   cases=0/1  dt=46s
+    6/30 id=53449      PASS  turns=1   cases=1/1  dt=54s
+    7/30 id=61-4       FAIL  turns=1   cases=0/1  dt=54s
+    8/30 id=24-23      PASS  turns=1   cases=1/1  dt=68s
+    9/30 id=5835       FAIL  turns=1   cases=0/1  dt=69s
+    10/30 id=440-24     PASS  turns=1   cases=1/1  dt=76s
+    11/30 id=57033      PASS  turns=1   cases=1/1  dt=85s
+    12/30 id=42526      PASS  turns=1   cases=1/1  dt=99s
+    13/30 id=157-4      PASS  turns=1   cases=1/1  dt=100s
+    14/30 id=269-43     PASS  turns=1   cases=1/1  dt=107s
+    15/30 id=34210      PASS  turns=1   cases=1/1  dt=109s
+    16/30 id=32293      FAIL  turns=1   cases=0/1  dt=115s
+    17/30 id=50682      FAIL  turns=1   cases=0/1  dt=124s
+    18/30 id=51249      PASS  turns=1   cases=1/1  dt=126s
+    19/30 id=45372      FAIL  turns=1   cases=0/1  dt=155s
+    20/30 id=325-44     FAIL  turns=1   cases=0/1  dt=158s
+    21/30 id=267-21     PASS  turns=1   cases=1/1  dt=163s
+    22/30 id=57612      PASS  turns=1   cases=1/1  dt=167s
+    23/30 id=50971      PASS  turns=1   cases=1/1  dt=184s
+    24/30 id=53161      PASS  turns=1   cases=1/1  dt=207s
+    25/30 id=359-21     PASS  turns=1   cases=1/1  dt=222s
+    26/30 id=9391       PASS  turns=1   cases=1/1  dt=238s
+    27/30 id=488-14     PASS  turns=1   cases=1/1  dt=239s
+    28/30 id=55979      PASS  turns=1   cases=1/1  dt=259s
+    29/30 id=448-11     PASS  turns=1   cases=1/1  dt=299s
+    30/30 id=45937      FAIL  turns=1   cases=0/1  dt=328s
+  [spreadsheet codegen-single] total=30 done=30 pending=0 workers=2 task_timeout=120s
+  [spreadsheet codegen-single] total=30 done=0 pending=30 workers=2 task_timeout=120s
+    1/30 id=334-11     PASS  turns=1   cases=1/1  dt=35s
+    2/30 id=39046      PASS  turns=1   cases=1/1  dt=53s
+    3/30 id=304-35     FAIL  turns=1   cases=0/1  dt=100s
+    4/30 id=59129      FAIL  turns=1   cases=0/1  dt=104s
+    5/30 id=32562      PASS  turns=1   cases=1/1  dt=144s
+    6/30 id=477-45     FAIL  turns=1   cases=0/1  dt=146s
+    7/30 id=183-8      FAIL  turns=1   cases=0/1  dt=189s
+    8/30 id=50250      PASS  turns=1   cases=1/1  dt=190s
+    9/30 id=44296      PASS  turns=1   cases=1/1  dt=208s
+    10/30 id=17111      PASS  turns=1   cases=1/1  dt=219s
+    11/30 id=35739      PASS  turns=1   cases=1/1  dt=224s
+    12/30 id=50486      FAIL  turns=1   cases=0/1  dt=231s
+    13/30 id=395-36     FAIL  turns=1   cases=0/1  dt=231s
+    14/30 id=38703      PASS  turns=1   cases=1/1  dt=237s
+    15/30 id=56419      PASS  turns=1   cases=1/1  dt=242s
+    16/30 id=47827      PASS  turns=1   cases=1/1  dt=245s
+    17/30 id=37378      PASS  turns=1   cases=1/1  dt=250s
+    18/30 id=510-3      PASS  turns=1   cases=1/1  dt=260s
+    19/30 id=28-7       FAIL  turns=1   cases=0/1  dt=262s
+    20/30 id=54085      PASS  turns=1   cases=1/1  dt=284s
+    21/30 id=44389      PASS  turns=1   cases=1/1  dt=290s
+    22/30 id=41410      PASS  turns=1   cases=1/1  dt=329s
+    23/30 id=15387      PASS  turns=1   cases=1/1  dt=334s
+    24/30 id=45738      FAIL  turns=1   cases=0/1  dt=394s
+    25/30 id=108-24     PASS  turns=1   cases=1/1  dt=394s
+    26/30 id=37086      PASS  turns=1   cases=1/1  dt=461s
+    27/30 id=4714       PASS  turns=1   cases=1/1  dt=477s
+    28/30 id=30930      FAIL  turns=1   cases=0/1  dt=533s
+    29/30 id=56378      PASS  turns=1   cases=1/1  dt=564s
+    30/30 id=39667      FAIL  turns=1   cases=0/1  dt=632s
+[grid] C0__source_balanced__seed0: completed
+    [2/6 REFLECT minibatch] failure=10→2 groups  success=3→1 groups  (M=8, L=4, workers=2)
+      [analyst] 1/3 minibatch_fail_001 (2 trajs) → 1 edits
+      [analyst] 2/3 minibatch_fail_000 (8 trajs) → 1 edits
+      [analyst] 3/3 minibatch_succ_000 (3 trajs) → 1 edits
+  [spreadsheet codegen-single] total=30 done=30 pending=0 workers=2 task_timeout=120s
+  [spreadsheet codegen-single] total=30 done=0 pending=30 workers=2 task_timeout=120s
+    1/30 id=269-44     FAIL  turns=1   cases=0/1  dt=11s
+    2/30 id=46240      FAIL  turns=1   cases=0/1  dt=11s
+    3/30 id=41265      PASS  turns=1   cases=1/1  dt=21s
+    4/30 id=41978      PASS  turns=1   cases=1/1  dt=29s
+    5/30 id=53647      FAIL  turns=1   cases=0/1  dt=46s
+    6/30 id=53449      PASS  turns=1   cases=1/1  dt=53s
+    7/30 id=5835       FAIL  turns=1   cases=0/1  dt=63s
+    8/30 id=61-4       FAIL  turns=1   cases=0/1  dt=65s
+    9/30 id=24-23      PASS  turns=1   cases=1/1  dt=99s
+    10/30 id=440-24     PASS  turns=1   cases=1/1  dt=110s
+    11/30 id=57033      PASS  turns=1   cases=1/1  dt=114s
+    12/30 id=157-4      PASS  turns=1   cases=1/1  dt=118s
+    13/30 id=42526      PASS  turns=1   cases=1/1  dt=127s
+    14/30 id=269-43     PASS  turns=1   cases=1/1  dt=131s
+    15/30 id=34210      PASS  turns=1   cases=1/1  dt=133s
+    16/30 id=32293      PASS  turns=1   cases=1/1  dt=148s
+    17/30 id=50682      FAIL  turns=1   cases=0/1  dt=154s
+    18/30 id=51249      PASS  turns=1   cases=1/1  dt=164s
+    19/30 id=45372      FAIL  turns=1   cases=0/1  dt=229s
+    20/30 id=325-44     FAIL  turns=1   cases=0/1  dt=232s
+    21/30 id=267-21     PASS  turns=1   cases=1/1  dt=239s
+    22/30 id=57612      PASS  turns=1   cases=1/1  dt=243s
+    23/30 id=50971      PASS  turns=1   cases=1/1  dt=252s
+    24/30 id=53161      FAIL  turns=1   cases=0/1  dt=264s
+    25/30 id=359-21     PASS  turns=1   cases=1/1  dt=288s
+    26/30 id=488-14     PASS  turns=1   cases=1/1  dt=296s
+    27/30 id=55979      FAIL  turns=1   cases=0/1  dt=313s
+    28/30 id=45937      FAIL  turns=1   cases=0/1  dt=366s
+    29/30 id=448-11     PASS  turns=1   cases=1/1  dt=372s
+    30/30 id=9391       TIMEOUT  turns=0   cases=0/0  dt=372s
+  [spreadsheet codegen-single] total=30 done=30 pending=0 workers=2 task_timeout=120s
+  [spreadsheet codegen-single] total=30 done=0 pending=30 workers=2 task_timeout=120s
+    1/30 id=334-11     PASS  turns=1   cases=1/1  dt=11s
+    2/30 id=39046      FAIL  turns=1   cases=0/1  dt=28s
+    3/30 id=59129      FAIL  turns=1   cases=0/1  dt=60s
+    4/30 id=304-35     FAIL  turns=1   cases=0/1  dt=63s
+    5/30 id=32562      PASS  turns=1   cases=1/1  dt=70s
+    6/30 id=477-45     PASS  turns=1   cases=1/1  dt=70s
+    7/30 id=50250      PASS  turns=1   cases=1/1  dt=76s
+    8/30 id=35739      FAIL  turns=1   cases=0/1  dt=89s
+    9/30 id=44296      PASS  turns=1   cases=1/1  dt=99s
+    10/30 id=183-8      FAIL  turns=1   cases=0/1  dt=100s
+    11/30 id=17111      PASS  turns=1   cases=1/1  dt=112s
+    12/30 id=395-36     FAIL  turns=1   cases=0/1  dt=115s
+    13/30 id=38703      PASS  turns=1   cases=1/1  dt=121s
+    14/30 id=50486      FAIL  turns=1   cases=0/1  dt=129s
+    15/30 id=47827      PASS  turns=1   cases=1/1  dt=140s
+    16/30 id=56419      FAIL  turns=1   cases=0/1  dt=146s
+    17/30 id=37378      PASS  turns=1   cases=1/1  dt=146s
+    18/30 id=28-7       PASS  turns=1   cases=1/1  dt=158s
+    19/30 id=510-3      PASS  turns=1   cases=1/1  dt=159s
+    20/30 id=54085      FAIL  turns=1   cases=0/1  dt=170s
+    21/30 id=44389      PASS  turns=1   cases=1/1  dt=174s
+    22/30 id=15387      FAIL  turns=1   cases=0/1  dt=188s
+    23/30 id=45738      FAIL  turns=1   cases=0/1  dt=209s
+    24/30 id=41410      PASS  turns=1   cases=1/1  dt=210s
+    25/30 id=4714       PASS  turns=1   cases=1/1  dt=230s
+    26/30 id=108-24     PASS  turns=1   cases=1/1  dt=235s
+    27/30 id=30930      PASS  turns=1   cases=1/1  dt=264s
+    28/30 id=37086      PASS  turns=1   cases=1/1  dt=264s
+    29/30 id=39667      FAIL  turns=1   cases=0/1  dt=323s
+    30/30 id=56378      PASS  turns=1   cases=1/1  dt=347s
+[grid] C0__source_behavior__seed0: completed
+    [2/6 REFLECT minibatch] failure=9→2 groups  success=2→1 groups  (M=8, L=4, workers=2)
+      [analyst] 1/3 minibatch_fail_001 (1 trajs) → 1 edits
+      [analyst] 2/3 minibatch_fail_000 (8 trajs) → 1 edits
+      [analyst] 3/3 minibatch_succ_000 (2 trajs) → 1 edits
+  [spreadsheet codegen-single] total=30 done=30 pending=0 workers=2 task_timeout=120s
+  [spreadsheet codegen-single] total=30 done=0 pending=30 workers=2 task_timeout=120s
+    1/30 id=46240      PASS  turns=1   cases=1/1  dt=8s
+    2/30 id=269-44     FAIL  turns=1   cases=0/1  dt=9s
+    3/30 id=41265      PASS  turns=1   cases=1/1  dt=17s
+    4/30 id=41978      PASS  turns=1   cases=1/1  dt=22s
+    5/30 id=53647      FAIL  turns=1   cases=0/1  dt=28s
+    6/30 id=53449      FAIL  turns=1   cases=0/1  dt=36s
+    7/30 id=5835       FAIL  turns=1   cases=0/1  dt=42s
+    8/30 id=61-4       FAIL  turns=1   cases=0/1  dt=49s
+    9/30 id=24-23      PASS  turns=1   cases=1/1  dt=56s
+    10/30 id=440-24     PASS  turns=1   cases=1/1  dt=57s
+    11/30 id=57033      PASS  turns=1   cases=1/1  dt=69s
+    12/30 id=157-4      PASS  turns=1   cases=1/1  dt=70s
+    13/30 id=269-43     PASS  turns=1   cases=1/1  dt=76s
+    14/30 id=34210      PASS  turns=1   cases=1/1  dt=82s
+    15/30 id=42526      FAIL  turns=1   cases=0/1  dt=84s
+    16/30 id=32293      PASS  turns=1   cases=1/1  dt=90s
+    17/30 id=51249      PASS  turns=1   cases=1/1  dt=102s
+    18/30 id=50682      FAIL  turns=1   cases=0/1  dt=116s
+    19/30 id=45372      FAIL  turns=1   cases=0/1  dt=124s
+    20/30 id=267-21     PASS  turns=1   cases=1/1  dt=131s
+    21/30 id=325-44     FAIL  turns=1   cases=0/1  dt=137s
+    22/30 id=57612      PASS  turns=1   cases=1/1  dt=138s
+    23/30 id=50971      FAIL  turns=1   cases=0/1  dt=147s
+    24/30 id=53161      FAIL  turns=1   cases=0/1  dt=167s
+    25/30 id=9391       FAIL  turns=1   cases=0/1  dt=169s
+    26/30 id=488-14     PASS  turns=1   cases=1/1  dt=180s
+    27/30 id=55979      PASS  turns=1   cases=1/1  dt=187s
+    28/30 id=359-21     PASS  turns=1   cases=1/1  dt=188s
+    29/30 id=45937      FAIL  turns=1   cases=0/1  dt=207s
+    30/30 id=448-11     PASS  turns=1   cases=1/1  dt=207s
+  [spreadsheet codegen-single] total=30 done=30 pending=0 workers=2 task_timeout=120s
+  [spreadsheet codegen-single] total=30 done=0 pending=30 workers=2 task_timeout=120s
+    1/30 id=334-11     PASS  turns=1   cases=1/1  dt=7s
+    2/30 id=39046      PASS  turns=1   cases=1/1  dt=25s
+    3/30 id=304-35     FAIL  turns=1   cases=0/1  dt=37s
+    4/30 id=59129      FAIL  turns=1   cases=0/1  dt=64s
+    5/30 id=32562      PASS  turns=1   cases=1/1  dt=76s
+    6/30 id=477-45     PASS  turns=1   cases=1/1  dt=80s
+    7/30 id=50250      PASS  turns=1   cases=1/1  dt=83s
+    8/30 id=183-8      FAIL  turns=1   cases=0/1  dt=91s
+    9/30 id=35739      PASS  turns=1   cases=1/1  dt=109s
+    10/30 id=17111      PASS  turns=1   cases=1/1  dt=117s
+    11/30 id=395-36     FAIL  turns=1   cases=0/1  dt=129s
+    12/30 id=44296      PASS  turns=1   cases=1/1  dt=138s
+    13/30 id=50486      FAIL  turns=1   cases=0/1  dt=141s
+    14/30 id=38703      PASS  turns=1   cases=1/1  dt=145s
+    15/30 id=47827      PASS  turns=1   cases=1/1  dt=152s
+    16/30 id=37378      PASS  turns=1   cases=1/1  dt=163s
+    17/30 id=56419      PASS  turns=1   cases=1/1  dt=167s
+    18/30 id=28-7       PASS  turns=1   cases=1/1  dt=189s
+    19/30 id=510-3      FAIL  turns=1   cases=0/1  dt=189s
+    20/30 id=54085      PASS  turns=1   cases=1/1  dt=202s
+    21/30 id=44389      PASS  turns=1   cases=1/1  dt=208s
+    22/30 id=41410      PASS  turns=1   cases=1/1  dt=211s
+    23/30 id=15387      FAIL  turns=1   cases=0/1  dt=218s
+    24/30 id=108-24     PASS  turns=1   cases=1/1  dt=226s
+    25/30 id=45738      FAIL  turns=1   cases=0/1  dt=240s
+    26/30 id=4714       PASS  turns=1   cases=1/1  dt=244s
+    27/30 id=37086      PASS  turns=1   cases=1/1  dt=247s
+    28/30 id=30930      PASS  turns=1   cases=1/1  dt=257s
+    29/30 id=56378      PASS  turns=1   cases=1/1  dt=273s
+    30/30 id=39667      FAIL  turns=1   cases=0/1  dt=294s
+[grid] C1_50__unfiltered__seed0: completed
+Traceback (most recent call last):
+  File "scripts/run_grid.py", line 136, in <module>
+    print(f"wrote {report}/grid_runs.csv, val_per_task.csv and test_per_task.csv")
+                     ^^^^^^
+  File "scripts/run_grid.py", line 103, in main
+    )
+    
+    if used + estimate > args.call_limit:
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        print(f"call limit: {used} used + about {estimate} for {pool} x {selector} seed {seed} "
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skillshift/grid.py", line 202, in run_one
+    extra = {"eval_workers": eval_workers} if eval_workers is not None else {}
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    run_log = run_update(cfg, pool_path=pool_path, selector_name=selector, attempts_root=attempts_root,
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "skillshift/update.py", line 306, in run_update
+    run_dir = out_root / "runs" / run_id
+    
+  File "skillshift/selection.py", line 36, in <lambda>
+    return lambda records, budget: select(records)
+                                   ~~~~~~^^^^^^^^^
+  File "skillshift/selectors/exact_dedup.py", line 6, in select
+    rows, groups = prepare(records), {}
+                   ~~~~~~~^^^^^^^^^
+  File "skillshift/selectors/base.py", line 27, in prepare
+    r = deepcopy(raw)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/copy.py", line 137, in deepcopy
+    y = copier(x, memo)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/copy.py", line 222, in _deepcopy_dict
+    y[deepcopy(key, memo)] = deepcopy(value, memo)
+                             ~~~~~~~~^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/copy.py", line 137, in deepcopy
+    y = copier(x, memo)
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/copy.py", line 197, in _deepcopy_list
+    append(deepcopy(a, memo))
+           ~~~~~~~~^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/copy.py", line 129, in deepcopy
+    y = memo.get(d, _nil)
+KeyboardInterrupt

@@ -1,0 +1,19 @@
+{
+  "batch_size": 2,
+  "success_patterns": [
+    "Translate VBA/Excel-formula requests into Python logic while preserving the workbook with openpyxl, replacing broken VLOOKUP/INDEX-MATCH formulas with computed values.",
+    "Locate header columns dynamically by scanning row 1 for header names instead of hardcoding column letters.",
+    "When fuzzy/categorization lookups are involved, apply a tiered match strategy: exact match, then prefix match (e.g., text before '*'), then substring match, with case normalization."
+  ],
+  "patch": {
+    "reasoning": "Both successful trajectories handled instructions phrased as VBA/Excel-formula questions, translated them to Python, located columns dynamically by header name, and (in one case) used tiered fuzzy matching to replace failing VLOOKUP formulas with literal category values. These patterns generalize to many spreadsheet tasks and are not yet in the skill.",
+    "edits": [
+      {
+        "op": "insert_after",
+        "target": "## Output Requirements",
+        "content": "\n## Interpreting Excel/VBA-Style Instructions\n\n- Instructions asking for VBA macros, formulas, VLOOKUP, or INDEX/MATCH should be fulfilled by computing the result in Python and writing literal values into the target cells (Excel's own lookup functions may not evaluate correctly in the workbook).\n- Never hardcode column letters: find columns by scanning header rows and matching header text (case-insensitive).\n\n## Fuzzy / Lookup Matching\n\nWhen matching cell text against a reference list (e.g., categorizing transaction descriptions), use a tiered strategy with normalization:\n\n1. Normalize both sides: strip whitespace, lowercase.\n2. Try exact match first.\n3. Then prefix match (e.g., compare the identifier portion before a `*` or space).\n4. Then substring match.\n5. Leave the cell untouched (or empty) when no match is found.\n"
+      }
+    ]
+  },
+  "source_type": "success"
+}

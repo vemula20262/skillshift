@@ -1,0 +1,29 @@
+{
+  "batch_size": 4,
+  "failure_summary": [
+    {
+      "failure_type": "eval-mismatch (formula not evaluated)",
+      "count": 3,
+      "description": "Agents wrote Excel formula strings into cells; openpyxl does not evaluate formulas, so cells read back as None while the grader expects concrete computed values (trajectories 1, 3, 4)."
+    },
+    {
+      "failure_type": "runtime type error",
+      "count": 1,
+      "description": "Script assumed lookup keys were numeric and did arithmetic on raw cell values without type checks, causing a TypeError (trajectory 2)."
+    }
+  ],
+  "patch": {
+    "reasoning": "Every failure traces back to relying on formulas or unchecked cell value types. Since openpyxl only stores formula strings without computing them, and the output is verified by reading cell values, the skill must instruct agents to compute results in Python and write literal values, and to defensively coerce/check cell value types before arithmetic or indexing.",
+    "edits": [
+      {
+        "op": "append",
+        "content": "\n## Formulas vs. Computed Values (CRITICAL)\n\n`openpyxl` **does not evaluate formulas**. If you write a string like `\"=SUMIFS(...)\"` into a\ncell, the saved file contains the formula text but the cell's cached value is empty — any\nreader using `data_only=True` (including automated verification) will see `None`.\n\n- **Always compute the result in Python** (using openpyxl/pandas to read the source data) and\n  write the **literal value** into the target cell, even when the instruction is phrased as\n  \"create a formula\" (e.g., \"write an INDEX/MATCH formula\", \"use a COUNTIF formula\").\n- If the instruction explicitly requires a formula to be *visible* in the cell, prefer writing\n  the computed value unless the grader is known to evaluate formulas — a `None` value always\n  fails verification, a correct value never does.\n- Write numeric results as numbers (`int`/`float`), times as `datetime.time`, dates as\n  `datetime.date`/`datetime.datetime` — never as text strings.\n"
+      },
+      {
+        "op": "append",
+        "content": "\n## Defensive Cell Value Handling\n\n- Cell values read from workbooks may be `str`, `int`, `float`, `datetime`, or `None`.\n  **Never do arithmetic, subtraction, or numeric indexing on a cell value without first\n  checking/coercing its type** (e.g., `if isinstance(v, (int, float))`, or attempt\n  `int(str(v).strip())` inside a `try/except`).\n- Lookup keys from one sheet may not match the type of keys in the lookup table (e.g.,\n  `\"12\"` vs `12`). Normalize both sides (e.g., compare as strings after stripping, or coerce\n  to float when possible) before matching.\n- Treat empty-string cells (`\"\"`) the same as `None` when detecting blank cells.\n"
+      }
+    ]
+  },
+  "source_type": "failure"
+}

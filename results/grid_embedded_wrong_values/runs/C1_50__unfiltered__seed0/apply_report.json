@@ -1,0 +1,16 @@
+[
+  {
+    "op": "insert_after",
+    "target": "## Output Requirements",
+    "content_preview": "### Formulas vs. computed values (CRITICAL)\n\n`openpyxl` writes formula strings but **never calculates them**. The cached value of a\nformula written by openpyxl is `None` when the file is read back wit",
+    "status": "applied_insert_after",
+    "index": 1
+  },
+  {
+    "op": "append",
+    "target": "",
+    "content_preview": "---\n\n## Implementing Formula-Style Logic in Python\n\nSome instructions reference Excel mechanisms (VLOOKUP, nested IFs, wildcard MATCH) that are unusable or fragile in the target environment. Compute t",
+    "status": "applied_append",
+    "index": 2
+  }
+]

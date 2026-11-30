@@ -1,0 +1,38 @@
+{
+  "reasoning": "The failure-driven 'Formulas vs. Values — CRITICAL' section (support 8) covers the same ground as the success edit 'Handling VBA / Formula Requests' (reimplement formulas/VBA in Python), so per dedup rules the failure version wins and the success edit is dropped. All other failure edits (Import Safety, Duplicate Lookup Keys, Layout Discovery, Data Typing) are distinct and kept at high priority. The remaining success edits — Dynamic Column Detection, Fuzzy Lookup/Categorization, and Row Rewriting — cover patterns not addressed by any failure edit, so they are preserved as lower-priority additions. No edits touch the protected section (none present). [optimizer-ranked: selected 4/8 edits]",
+  "edits": [
+    {
+      "op": "append",
+      "content": "\n## Formulas vs. Values — CRITICAL\n\n`openpyxl` writes formula strings but **never evaluates them**. A cell set to `'=VLOOKUP(...)'`, `'=INDEX(...)'`, `'=SUMPRODUCT(...)'`, etc. will read back as `None` (no cached value) and will fail any value-based verification.\n\n- **Default rule**: implement the requested logic in Python (lookups, aggregations, string extraction, MAX+1, conditional logic) and write the **computed literal value** into the target cell.\n- Only write a formula string if the instruction explicitly requires the cell to *contain a formula* rather than the result.\n- Example: to fill a lookup column, read the source range with Python, build a dict, and write the matched value — do not write `=VLOOKUP(...)`.\n- When reading cells that already contain formulas, use `openpyxl.load_workbook(INPUT_PATH, data_only=True)` to get cached values (a second workbook with default `data_only=False` may be needed to preserve existing formulas when saving).",
+      "support_count": 8,
+      "source_type": "failure"
+    },
+    {
+      "op": "append",
+      "content": "\n## Data Typing and Cleaning\n\n- Cells may hold values as strings even when they look like dates/numbers (e.g. `'2021-01-18T20:57:45.962Z'`, `'2021-04-21 00:00:00'`). When the instruction says to convert/normalize such cells, parse them with `datetime.fromisoformat` (or explicit `strptime` after stripping variable-length suffixes) and write a real `datetime`/`date` object, plus the requested `number_format`.\n- When removing the time component, write `datetime(y, m, d)` (midnight datetime) or a `date` as appropriate; verify against how existing correctly-formatted cells in the same column are typed.\n- Match the existing number format of a correct reference cell (e.g. A2's format) when instructed to \"adhere to the existing format\".\n- When deleting/inserting rows, recompute target positions after each shift and double-check that blank-row detection considers *all* columns a row spans.",
+      "support_count": 8,
+      "source_type": "failure"
+    },
+    {
+      "op": "append",
+      "content": "\n---\n\n## Dynamic Column Detection\n\nFind columns by header text rather than hardcoded letters:\n\n```python\nheaders = {ws.cell(row=1, column=c).value: c\n           for c in range(1, ws.max_column + 1)\n           if ws.cell(row=1, column=c).value is not None}\ncol = headers[\"Task\"]\n```\n",
+      "support_count": 2,
+      "source_type": "success"
+    },
+    {
+      "op": "append",
+      "content": "\n---\n\n## Row Rewriting (Sorting / Reordering)\n\nTo sort or reorder rows: read all data rows into a list of value-lists, sort with a key that handles `None` safely (e.g., `key=lambda r: (r[i] is None, r[i])`), then write values back cell by cell starting after the header row.\n",
+      "support_count": 2,
+      "source_type": "success"
+    }
+  ],
+  "ranking_details": {
+    "reasoning": "Edit 0 has the highest support (8) and addresses a critical, recurring failure: openpyxl doesn't evaluate formulas, so writing formula strings breaks value verification — systematic and actionable. Edit 4 also has support 8, covering widespread data-typing, format matching, and row-shift pitfalls. Edit 5 fills a real gap (the skill says 'do not hardcode column letters' but gives no method) with concrete code. Edit 7 covers the very common sort/reorder task with safe None handling and is broadly applicable. Edits 1–3 and 6 are lower-support, narrower edge cases.",
+    "selected_indices": [
+      0,
+      4,
+      5,
+      7
+    ]
+  }
+}

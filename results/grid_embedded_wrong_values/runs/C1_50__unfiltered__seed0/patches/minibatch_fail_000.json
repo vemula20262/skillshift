@@ -1,0 +1,31 @@
+{
+  "batch_size": 8,
+  "failure_summary": [
+    {
+      "failure_type": "formula_not_evaluated",
+      "count": 5,
+      "description": "Agents wrote Excel formulas via openpyxl; openpyxl does not calculate formulas, so the grader (and any non-Excel reader) sees None instead of values."
+    },
+    {
+      "failure_type": "invalid_api_usage",
+      "count": 1,
+      "description": "Agent imported a non-existent symbol (datetime_to_W3C) from openpyxl.utils, causing ImportError."
+    },
+    {
+      "failure_type": "logic_error",
+      "count": 2,
+      "description": "Edge-case handling (row numbering for renumbered items, malformed source strings) diverged from expected output; task-specific, not a skill gap."
+    }
+  ],
+  "patch": {
+    "reasoning": "The dominant failure (5 of 8) is writing formulas with openpyxl: openpyxl stores the formula string but never evaluates it, so cached values are None and graders expecting numeric/datetime/text values fail. The skill must instruct agents to compute results in Python and write literal values (or, if a formula is required, also write the computed value via openpyxl's data_only caveats — the safe general rule is: compute in Python). Additionally, one agent invented openpyxl API names; add a guard against using non-standard/obscure openpyxl imports and verify imports exist in the installed version.",
+    "edits": [
+      {
+        "op": "insert_after",
+        "target": "## Output Requirements",
+        "content": "\n### Formulas vs. computed values (CRITICAL)\n\n`openpyxl` writes formula strings but **never calculates them**. The cached value of a\nformula written by openpyxl is `None` when the file is read back with `openpyxl` or\n`pandas` — the formula is only evaluated when opened in Excel itself.\n\nTherefore:\n- If the consumer of the output reads values programmatically (e.g., a grader, a\n  downstream script, or the cell is checked for its value), **do NOT write a formula**.\n  Compute the result in Python and write the literal value (e.g., `float`,\n  `datetime.time`, `str`) directly into the cell.\n- If the instruction explicitly requires a formula to be *shown* in the cell and the\n  value is checked with `openpyxl` in default (formula) mode, writing the formula\n  string is acceptable — but never rely on openpyxl having evaluated it.\n- When in doubt, prefer computed values.\n\nExample — wrong:\n```python\nws[\"G4\"] = \"=SUMIF($C$4:$C$11,F4,$D$4:$D$11)\"   # reads back as None\n```\n\nExample — right:\n```python\ntotal = sum(d for c, d in zip(models, qtys) if c == target_model)\nws[\"G4\"] = total  # actual numeric value\n```\n\n### API safety\n\nOnly use well-known, stable openpyxl APIs (`load_workbook`, `Workbook`, `ws.cell`,\n`ws.iter_rows`, `openpyxl.utils.get_column_letter`, styles in `openpyxl.styles`).\nDo not import obscure or version-specific helpers (e.g., anything from\n`openpyxl.utils` beyond `get_column_letter`/`column_index_from_string`) — they may\nnot exist in the installed version. Verify any import exists before use, or avoid it.\n"
+      }
+    ]
+  },
+  "source_type": "failure"
+}

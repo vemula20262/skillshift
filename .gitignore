@@ -20,6 +20,13 @@ data/raw/
 !/results/grid_embedded_wrong_values/
 /results/grid_embedded_wrong_values/*
 !/results/grid_embedded_wrong_values/report/
+# Run history for this grid: run folders, moved-aside partial attempts and runner logs.
+# Feedback copies of raw trajectories, the score cache and sealed test scores stay local.
+!/results/grid_embedded_wrong_values/runs/
+!/results/grid_embedded_wrong_values/partial/
+!/results/grid_embedded_wrong_values/logs/
+/results/grid_embedded_wrong_values/runs/*/feedback/
+/results/grid_embedded_wrong_values/partial/*/*/feedback/
 !/results/cost_report/
 /pools/*
 !/pools/grid/

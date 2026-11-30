@@ -1,0 +1,16 @@
+[
+  {
+    "op": "append",
+    "target": "",
+    "content_preview": "## Formula Handling and Computed Values (CRITICAL)\n\n- `openpyxl` does **not** evaluate formulas — a cell assigned a formula string (e.g. `ws[\"C6\"] = \"=VLOOKUP(...)\"`) stores only the text. Reading tha",
+    "status": "applied_append",
+    "index": 1
+  },
+  {
+    "op": "append",
+    "target": "",
+    "content_preview": "---\n\n## Conditional Row Deletion\nNever delete rows while iterating forward. Collect matching row indices first, then delete in reverse order so earlier indices remain valid:\n\n```python\nrows_to_delete ",
+    "status": "applied_append",
+    "index": 2
+  }
+]

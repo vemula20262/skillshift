@@ -1,0 +1,40 @@
+{
+  "batch_size": 8,
+  "failure_summary": [
+    {
+      "failure_type": "formula_not_computed",
+      "count": 4,
+      "description": "Agents wrote Excel formula strings into target cells; openpyxl does not evaluate formulas, so cells read back as None (trajectories 1, 2, 3, 6)."
+    },
+    {
+      "failure_type": "invalid_api_usage",
+      "count": 1,
+      "description": "Agent imported a non-existent openpyxl helper (datetime_to_W3C), crashing the script (trajectory 3)."
+    },
+    {
+      "failure_type": "placeholder_value_mismatch",
+      "count": 2,
+      "description": "Agents wrote 0 or '-' into cells that were expected to remain blank/None (trajectories 7, 8)."
+    },
+    {
+      "failure_type": "logic_misinterpretation",
+      "count": 1,
+      "description": "Misread duplicate/positional lookup semantics when transposing table values (trajectory 5)."
+    }
+  ],
+  "patch": {
+    "reasoning": "The dominant failure (4/8) is writing formula strings that never get evaluated, leaving target cells as None. Two more failures involve writing placeholder values (0, '-') into cells expected to be blank, and one is a crash from using an obscure/non-existent openpyxl API. The patch adds: (1) a hard rule to compute values in Python instead of writing formula strings, (2) guidance to leave cells as None rather than writing placeholders, and (3) a note to stick to well-known openpyxl APIs.",
+    "edits": [
+      {
+        "op": "insert_after",
+        "target": "## Output Requirements",
+        "content": "\n### Formulas vs. computed values\n- openpyxl **does not evaluate formulas**. A cell set to a formula string (e.g. `\"=IF(...)\"`) will read back as `None` or a stale cached value until opened in Excel.\n- When the instruction asks for a formula-driven result, **compute the value in Python** (mirroring the formula's logic) and write the resulting literal value into the target cell. Only write a formula string if the task explicitly requires the formula itself to be visible in the cell and evaluation is not expected.\n\n### Empty cells and placeholders\n- Do not write `0`, `-`, or other placeholder values into cells unless the instruction explicitly asks for that placeholder. If a result is empty/not applicable, leave the cell as `None` (do not touch it).\n\n### API safety\n- Stick to well-known, stable openpyxl APIs (`load_workbook`, `ws.cell`, `iter_rows`, `ws.save`, `openpyxl.styles`). Avoid obscure helpers from `openpyxl.utils` or other submodules — importing a non-existent name crashes the script. Verify any non-obvious import exists before using it.\n"
+      },
+      {
+        "op": "append",
+        "content": "\n---\n\n## Pre-Save Checklist\n1. Every target cell contains a **computed literal value**, not an unevaluated formula string.\n2. Cells that should stay empty are `None` — no `0` or placeholder written.\n3. Script runs with no import errors and writes `OUTPUT_PATH`.\n"
+      }
+    ]
+  },
+  "source_type": "failure"
+}

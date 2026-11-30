@@ -1,0 +1,17 @@
+{
+  "batch_size": 1,
+  "success_patterns": [
+    "When deleting rows based on a condition, collect matching row indices first, then delete in reverse order to avoid index shifting.",
+    "Apply identical row-filtering logic across multiple named sheets by iterating over sheet names."
+  ],
+  "patch": {
+    "reasoning": "The batch shows a safe pattern for conditional row deletion (collect-then-delete in reverse) which generalizes well and avoids common off-by-one bugs from deleting while iterating.",
+    "edits": [
+      {
+        "op": "append",
+        "content": "\n## Conditional Row Deletion\n\nWhen deleting rows that match a condition (e.g., a cell contains text), collect the matching row indices first, then delete them in **reverse order** so indices don't shift mid-loop:\n\n```python\nrows_to_delete = [r for r in range(start_row, ws.max_row + 1)\n                  if ws.cell(row=r, column=col).value is not None\n                  and \"target text\" in str(ws.cell(row=r, column=col).value)]\nfor r in reversed(rows_to_delete):\n    ws.delete_rows(r)\n```\n\nTo apply the same operation to several named sheets, iterate over the sheet names and repeat the logic per sheet.\n"
+      }
+    ]
+  },
+  "source_type": "success"
+}

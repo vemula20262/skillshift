@@ -1,0 +1,101 @@
+[
+  {
+    "occurrence_id": "C1_50:copy:failure:19",
+    "record_id": "dev_original-49945",
+    "task_id": "49945",
+    "source_family": "observed-49945",
+    "outcome": "failure",
+    "weight": 1.0,
+    "token_count": 1240
+  },
+  {
+    "occurrence_id": "C1_50:original:17",
+    "record_id": "dev_original-398-14",
+    "task_id": "398-14",
+    "source_family": "observed-398-14",
+    "outcome": "failure",
+    "weight": 1.0,
+    "token_count": 3821
+  },
+  {
+    "occurrence_id": "C1_50:original:49",
+    "record_id": "dev_original-57558",
+    "task_id": "57558",
+    "source_family": "observed-57558",
+    "outcome": "failure",
+    "weight": 1.0,
+    "token_count": 1828
+  },
+  {
+    "occurrence_id": "C1_50:original:29",
+    "record_id": "dev_original-48924",
+    "task_id": "48924",
+    "source_family": "observed-48924",
+    "outcome": "success",
+    "weight": 1.0,
+    "token_count": 1633
+  },
+  {
+    "occurrence_id": "C1_50:copy:success:2",
+    "record_id": "dev_original-524-31",
+    "task_id": "524-31",
+    "source_family": "observed-524-31",
+    "outcome": "success",
+    "weight": 1.0,
+    "token_count": 2444
+  },
+  {
+    "occurrence_id": "C1_50:copy:failure:15",
+    "record_id": "dev_original-49667",
+    "task_id": "49667",
+    "source_family": "observed-49667",
+    "outcome": "failure",
+    "weight": 1.0,
+    "token_count": 2105
+  },
+  {
+    "occurrence_id": "C1_50:original:55",
+    "record_id": "dev_original-59358",
+    "task_id": "59358",
+    "source_family": "observed-59358",
+    "outcome": "failure",
+    "weight": 1.0,
+    "token_count": 1606
+  },
+  {
+    "occurrence_id": "C1_50:copy:failure:3",
+    "record_id": "dev_original-49667",
+    "task_id": "49667",
+    "source_family": "observed-49667",
+    "outcome": "failure",
+    "weight": 1.0,
+    "token_count": 2105
+  },
+  {
+    "occurrence_id": "C1_50:copy:failure:6",
+    "record_id": "dev_original-49667",
+    "task_id": "49667",
+    "source_family": "observed-49667",
+    "outcome": "failure",
+    "weight": 1.0,
+    "token_count": 2105
+  },
+  {
+    "occurrence_id": "C1_50:copy:failure:20",
+    "record_id": "dev_original-54274",
+    "task_id": "54274",
+    "source_family": "observed-54274",
+    "outcome": "failure",
+    "weight": 1.0,
+    "token_count": 1578
+  },
+  {
+    "occurrence_id": "C1_50:original:28",
+    "record_id": "dev_original-486-17",
+    "task_id": "486-17",
+    "source_family": "observed-486-17",
+    "outcome": "failure",
+    "weight": 1.0,
+    "token_count": 2905
+  }
+]

@@ -43,7 +43,12 @@ def main(argv: list[str] | None = None) -> int:
                              "i.e. results/runs.csv)")
     parser.add_argument("--export", action="store_true",
                         help="write report tables; sealed test scores are included only when every run is complete and valid")
+    parser.add_argument("--eval-workers", type=int, default=None,
+                        help="concurrent API workers for validation/test scoring only (default: executor.workers); "
+                             "does not change the config hash or evaluation cache")
     args = parser.parse_args(argv)
+    if args.eval_workers is not None and args.eval_workers < 1:
+        parser.error("--eval-workers must be at least 1")
 
     cfg = load_config(args.config)
     spec = grid.load_spec(args.spec)
@@ -102,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
             break
         outcome = grid.run_one(cfg, seed=seed, pool=pool, selector=selector, pool_path=pools[pool],
                                attempts_root=args.attempts_root, out_root=args.out, ledger=ledger,
-                               val_ids=val_ids, retry_partial=args.retry_partial)
+                               val_ids=val_ids, retry_partial=args.retry_partial, eval_workers=args.eval_workers)
         if outcome["state"] == "failed":
             # A failed run usually means the endpoint is down; later runs would fail the same way.
             print(f"stopping after failed run: {json.dumps(outcome)}")

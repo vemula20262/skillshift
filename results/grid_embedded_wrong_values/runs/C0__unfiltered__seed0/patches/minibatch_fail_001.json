@@ -1,0 +1,25 @@
+{
+  "batch_size": 1,
+  "failure_summary": [
+    {
+      "failure_type": "conditional_logic_mismatch",
+      "count": 1,
+      "description": "Agent filtered timestamp strings by a hardcoded length (and wrong constant from instruction) instead of detecting the pattern generally, leaving ISO strings with milliseconds unconverted."
+    }
+  ],
+  "patch": {
+    "reasoning": "The failure came from trusting the instruction's described string length (14 chars) rather than inspecting actual cell values; strings like '2021-01-18T20:57:45.962Z' (24 chars) were skipped. Adding a rule to detect ISO-8601 timestamp strings by pattern rather than length, and to verify against the preview/actual data, fixes this generally.",
+    "edits": [
+      {
+        "op": "append",
+        "content": "\n## Data Cleaning Patterns\n\n- **ISO-8601 timestamp strings in cells** (e.g. `2021-01-18T20:57:45.962Z`): detect them by pattern, not by string length. Instructions may mis-state lengths, and timestamps may or may not include milliseconds, offsets, or spaces. Use a regex like `re.match(r\"^\\d{4}-\\d{2}-\\d{2}T[\\d:.]+Z?$\", str(val))` or simply check for `\"T\"` between date and time parts, then parse with `datetime.strptime`/`fromisoformat` (strip trailing `Z` and milliseconds as needed). Write back as `datetime` objects and apply the requested `number_format`.\n- **Normalize mixed cell types column-wide**: when a column mixes real datetimes and strings, iterate every cell and branch on `isinstance(val, datetime)` vs string patterns.\n- **Match formats from existing cells**: when the instruction says \"see existing format\", read `cell.number_format` from a sample cell and reuse it.\n"
+      },
+      {
+        "op": "insert_after",
+        "target": "4. **Confirm** the target cells/range contain the expected values.",
+        "content": "\n   - Before finalizing, sanity-check that the transformation rule actually fires on every cell it should: after running, re-read the output and assert no cell in the target range still matches the original \"dirty\" pattern. Do not rely solely on preview snippets or on string-length claims in the instruction — inspect the real cell values first (e.g. print `repr` of a few target cells) to confirm the actual pattern being handled.\n"
+      }
+    ]
+  },
+  "source_type": "failure"
+}

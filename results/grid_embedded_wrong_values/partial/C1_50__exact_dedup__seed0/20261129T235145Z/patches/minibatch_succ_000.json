@@ -1,0 +1,24 @@
+{
+  "batch_size": 2,
+  "success_patterns": [
+    "Translate VBA/Excel-formula instructions into pure Python logic (lookup tables, wildcard/prefix matching) instead of writing formulas or VBA.",
+    "Locate header columns dynamically by scanning row 1 for header names before sorting or transforming.",
+    "Build a ranked matching strategy: exact match, then prefix (text before '*'), then substring, with case-normalization, for fuzzy text lookups.",
+    "Read all data rows into memory, transform/sort, and write back row by row, skipping empty rows."
+  ],
+  "patch": {
+    "reasoning": "Both successful trajectories required translating Excel-centric instructions (VBA macros, formula workarounds) into Python logic. Key shared behaviors: dynamic header detection, in-memory read/transform/write-back pattern, and robust text matching with case normalization and multi-tier match fallback. None of these are explicitly covered by the current skill.",
+    "edits": [
+      {
+        "op": "append",
+        "content": "\n## Common Task Translations\n\n- **VBA/macro requests**: implement the equivalent logic in Python (openpyxl/pandas) rather than emitting VBA code.\n- **Formula-workaround requests** (e.g., \"no VLOOKUP, no nested IF\"): replicate the lookup/categorization logic in Python. For text matching against a lookup table, use a tiered strategy with case normalization:\n  1. exact match (after `str.strip().lower()`)\n  2. prefix match (e.g., text before `*` in identifiers like `AMAZON.COM*1T9SS2M`)\n  3. substring match\n- **Multi-column sort requests**: find target columns by scanning the header row for the given header names, read data rows into a list, sort with a tuple key (wrap values as `(value is None, value)` so None sorts safely), then write rows back in order.\n"
+      },
+      {
+        "op": "insert_after",
+        "target": "## Output Requirements",
+        "content": "\n## Reading/Writing Patterns\n\n- Read data rows into memory (skipping fully empty rows), transform or sort, then write back cell by cell. This avoids issues with in-place row manipulation.\n- Detect header columns dynamically: `{ws.cell(row=1, column=c).value: c for c in range(1, ws.max_column + 1)}` — never assume fixed column letters.\n- When the instruction references a named sheet (or the expected output names one), select it explicitly via `wb[\"SheetName\"]` instead of `wb.active`.\n"
+      }
+    ]
+  },
+  "source_type": "success"
+}

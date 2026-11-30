@@ -1,0 +1,25 @@
+{
+  "batch_size": 2,
+  "failure_summary": [
+    {
+      "failure_type": "exec-error",
+      "count": 1,
+      "description": "Importing non-existent openpyxl symbols (e.g. datetime_to_W3C) causes ImportError at runtime."
+    },
+    {
+      "failure_type": "logic-error",
+      "count": 1,
+      "description": "Duplicate lookup keys: each duplicate occurrence must consume the next value in order, not reuse the same value list for every row."
+    }
+  ],
+  "patch": {
+    "reasoning": "Both failures stem from pitfalls not covered by the skill: hallucinating openpyxl imports, and mishandling duplicate keys in lookups (values must be consumed sequentially per duplicate occurrence, especially when writing transposed).",
+    "edits": [
+      {
+        "op": "append",
+        "content": "\n## Import Safety\n- Only import symbols you know exist. Do NOT invent or guess openpyxl/pandas submodules or helpers (e.g. avoid things like `from openpyxl.utils import datetime_to_W3C`). Stick to the documented top-level API: `openpyxl.load_workbook`, `openpyxl.Workbook`, `ws.iter_rows`, `ws.cell`, `wb.save`. Use Python's standard `datetime` module for date handling — never openpyxl date utilities.\n\n## Duplicate Lookup Keys\nWhen a lookup table contains duplicate keys and each duplicate maps to a different value, a plain dict overwrite loses data. Instead, build a mapping of key -> list of values (in source order), and when filling the destination, consume one value per occurrence of the key in the order the duplicates appear. For transposed layouts, write occurrence i's value into column `start_col + i` for that row. Never reuse the first occurrence's value for all duplicates.\n\n## Layout Discovery\nWhen a sheet contains multiple labeled tables, locate tables by their label cells, but verify header vs. data rows carefully: check whether the first row under a label contains actual data (e.g. keys that match the other table) before treating it as a header, and determine column boundaries from actual non-empty cells rather than assuming fixed offsets.\n"
+      }
+    ]
+  },
+  "source_type": "failure"
+}

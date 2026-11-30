@@ -1,0 +1,23 @@
+[
+  {
+    "op": "append",
+    "target": "",
+    "content_preview": "## Formulas vs. Computed Values (CRITICAL)\n\n`openpyxl` **does not evaluate formulas**. If you write a string like `\"=SUMIFS(...)\"` into a\ncell, the saved file contains the formula text but the cell's ",
+    "status": "applied_append",
+    "index": 1
+  },
+  {
+    "op": "append",
+    "target": "",
+    "content_preview": "## Defensive Cell Value Handling\n\n- Cell values read from workbooks may be `str`, `int`, `float`, `datetime`, or `None`.\n  **Never do arithmetic, subtraction, or numeric indexing on a cell value witho",
+    "status": "applied_append",
+    "index": 2
+  },
+  {
+    "op": "insert_after",
+    "target": "## Output Requirements",
+    "content_preview": "## Conditional Row Deletion\n\nWhen deleting rows based on a condition (e.g., a cell containing certain text):\n\n1. Collect all matching row indices first — do NOT delete while iterating forward.\n2. Dele",
+    "status": "applied_insert_after",
+    "index": 3
+  }
+]
