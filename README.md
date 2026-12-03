@@ -48,6 +48,7 @@ python3 -m unittest discover -s tests
 4. Build the feedback pools (`docs/data_and_pools.md`).
 5. Run the 45-run grid and export the results tables (`docs/experiments.md`).
 6. Summarize API usage and compare the selectors (`docs/experiments.md`).
+7. Draw the report figures: `python3 scripts/make_figures.py`
 
 The outputs of steps 1 to 4 are committed (task manifests, attempt records, embeddings, calibration and pools), so the grid can be run from step 5 once the workbooks and the raw trajectories in `attempts/raw/` are in place.
 

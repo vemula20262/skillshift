@@ -12,6 +12,11 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import grid_stats  # noqa: E402
 import usage_summary  # noqa: E402
 
+try:
+    import make_figures  # noqa: E402
+except ImportError:  # matplotlib is not installed
+    make_figures = None
+
 REPORT = ROOT / "results" / "grid_openrouter" / "report"
 
 
@@ -56,6 +61,14 @@ class AnalysisTests(unittest.TestCase):
         (partial / "test_per_task.csv").write_text("".join(lines[:-30]))
         with self.assertRaises(ValueError):
             grid_stats.main(["--report-dir", str(partial), "--out", str(self.tmp / "out")])
+
+    @unittest.skipUnless(make_figures, "matplotlib is not installed")
+    def test_figures_are_written(self):
+        self.assertEqual(make_figures.main(["--out", str(self.tmp)]), 0)
+        for name in ("pool_composition", "results_by_selector", "identical_feedback"):
+            path = self.tmp / f"{name}.png"
+            self.assertTrue(path.is_file(), name)
+            self.assertGreater(path.stat().st_size, 0, name)
 
 
 if __name__ == "__main__":
